@@ -644,7 +644,7 @@ class Lexer:
             elif token == TOKEN_DATA:
                 value = self._normalize_newlines(value_str)
             elif token == "keyword":
-                token = value_str
+                token = TOKEN_NAME
             elif token == TOKEN_NAME:
                 value = value_str
 
