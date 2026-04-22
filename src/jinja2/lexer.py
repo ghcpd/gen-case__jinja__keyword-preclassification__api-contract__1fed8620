@@ -644,7 +644,10 @@ class Lexer:
             elif token == TOKEN_DATA:
                 value = self._normalize_newlines(value_str)
             elif token == "keyword":
-                token = value_str
+                # Expression keywords still need to look like name tokens to the
+                # parser, which matches on "name:<keyword>".
+                token = TOKEN_NAME
+                value = value_str
             elif token == TOKEN_NAME:
                 value = value_str
 
