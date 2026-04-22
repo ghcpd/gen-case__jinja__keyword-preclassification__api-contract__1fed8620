@@ -1,0 +1,2976 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `0c558a36-e38a-4e5b-842e-0c69d13f2b9d`  
+> - **Started:** 4/22/2026, 5:22:58 AM  
+> - **Duration:** 4m 2s  
+> - **Exported:** 4/22/2026, 5:27:01 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_ca7e10ee.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ca7e10ee.txt.**
+
+/tmp/prompt_ca7e10ee.txt
+
+```
+File too large to read at once (38.1 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+I’ve got the task file; it’s larger than one read, so I’m pulling it in chunks and then I’ll make the requested change end to end.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ca7e10ee.txt.**
+
+/tmp/prompt_ca7e10ee.txt (lines 1-220)
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo  (read & edit files here)
+8. - Docker container: bugbash-c0d02085  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## For loops, boolean operators, and tests completely broken after upgrade
+12. 
+13. Hi, I just upgraded to the latest version of Jinja2 and basically all of my templates are broken. I have a fairly standard Flask app and after pulling in the latest Jinja2, every template that uses a for loop throws an error.
+14. 
+15. For example, a simple template like:
+16. 
+17. ```
+18. {% for item in items %}
+19.   {{ item }}
+20. {% endfor %}
+21. ```
+22. 
+23. Now gives me:
+24. 
+25. ```
+26. jinja2.exceptions.TemplateSyntaxError: expected token 'in', got 'in'
+27. ```
+28. 
+29. Which is super confusing because the error message says it expected 'in' but also got 'in'?? That makes no sense at all.
+30. 
+31. It's not just for loops either. Templates with boolean conditions like `{% if x and y %}` fail with "expected token 'end of statement block', got 'and'". And Jinja2 tests like `{{ x is defined }}` give "expected token 'end of print statement', got 'is'".
+32. 
+33. Basically any template that uses the words `in`, `and`, `or`, `not`, or `is` as part of expressions is completely broken. Simple variable output like `{{ name }}` still works fine, and `{% if condition %}` (without boolean operators) also works.
+34. 
+35. I'm running Python 3.10 on Ubuntu. I tried clearing my template cache and even created a fresh virtual environment but the issue persists. I wonder if maybe there was some change to how Python reserved words are handled? Or maybe a regex update went wrong somewhere? My templates haven't changed at all so it's definitely something on the library side.
+36. 
+37. This is a complete blocker for us - we can't deploy anything until this is resolved. Almost every one of our templates uses for loops or boolean logic.
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-c0d02085 bash -c "cd /repo && pip install -e ."
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables tests/test_api.py::TestStreaming::test_basic_streaming tests/test_api.py::TestStreaming::test_buffered_streaming tests/test_api.py::TestUndefined::test_chainable_undefined tests/test_api.py::TestUndefined::test_debug_undefined tests/test_api.py::TestUndefined::test_default_undefined tests/test_api.py::TestUndefined::test_logging_undefined tests/test_api.py::TestUndefined::test_strict_undefined tests/test_async.py::TestAsyncForLoop::test_awaitable_property_slicing tests/test_async.py::TestAsyncForLoop::test_call_in_loop tests/test_async.py::TestAsyncForLoop::test_changed tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>0] tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>1] tests/test_async.py::TestAsyncForLoop::test_context_vars[auto_aiter] tests/test_async.py::TestAsyncForLoop::test_context_vars[iter] tests/test_async.py::TestAsyncForLoop::test_context_vars[reversed] tests/test_async.py::TestAsyncForLoop::test_cycling tests/test_async.py::TestAsyncForLoop::test_else tests/test_async.py::TestAsyncForLoop::test_empty_blocks tests/test_async.py::TestAsyncForLoop::test_lookaround tests/test_async.py::TestAsyncForLoop::test_loop_errors[asyncio] tests/test_async.py::TestAsyncForLoop::test_loop_errors[trio] tests/test_async.py::TestAsyncForLoop::test_loop_filter tests/test_async.py::TestAsyncForLoop::test_looploop tests/test_async.py::TestAsyncForLoop::test_noniter tests/test_async.py::TestAsyncForLoop::test_nonrecursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_recursive tests/test_async.py::TestAsyncForLoop::test_recursive_depth tests/test_async.py::TestAsyncForLoop::test_recursive_depth0 tests/test_async.py::TestAsyncForLoop::test_recursive_empty_loop_iter tests/test_async.py::TestAsyncForLoop::test_recursive_lookaround tests/test_async.py::TestAsyncForLoop::test_recursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_reversed_bug tests/test_async.py::TestAsyncForLoop::test_scope tests/test_async.py::TestAsyncForLoop::test_scoped_loop_var tests/test_async.py::TestAsyncForLoop::test_scoped_special_var tests/test_async.py::TestAsyncForLoop::test_scoping_bug tests/test_async.py::TestAsyncForLoop::test_simple tests/test_async.py::TestAsyncForLoop::test_unpacking tests/test_async.py::TestAsyncForLoop::test_varlen tests/test_async.py::TestAsyncImports::test_exports[asyncio] tests/test_async.py::TestAsyncImports::test_exports[trio] tests/test_async.py::TestAsyncIncludes::test_context_include_with_overrides tests/test_async.py::test_async_generate tests/test_async.py::test_async_iteration_in_templates tests/test_async.py::test_async_iteration_in_templates_extended tests/test_async.py::test_basic_async[asyncio] tests/test_async.py::test_basic_async[trio] tests/test_async.py::test_basic_generate_async[asyncio] tests/test_async.py::test_basic_generate_async[trio] tests/test_async.py::test_chainable_undefined_aiter[asyncio] tests/test_async.py::test_chainable_undefined_aiter[trio] tests/test_async_filters.py::test_groupby[<lambda>0] tests/test_async_filters.py::test_groupby[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_groupby_multidot[<lambda>0] tests/test_async_filters.py::test_groupby_multidot[<lambda>1] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>0] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>1] tests/test_compile.py::test_loop_set_vars_unpacking_deterministic tests/test_core_tags.py::TestForLoop::test_call_in_loop tests/test_core_tags.py::TestForLoop::test_changed tests/test_core_tags.py::TestForLoop::test_context_vars tests/test_core_tags.py::TestForLoop::test_cycling tests/test_core_tags.py::TestForLoop::test_else tests/test_core_tags.py::TestForLoop::test_else_scoping_item tests/test_core_tags.py::TestForLoop::test_empty_blocks tests/test_core_tags.py::TestForLoop::test_intended_scoping_with_set tests/test_core_tags.py::TestForLoop::test_lookaround tests/test_core_tags.py::TestForLoop::test_loop_errors tests/test_core_tags.py::TestForLoop::test_loop_filter tests/test_core_tags.py::TestForLoop::test_looploop tests/test_core_tags.py::TestForLoop::test_noniter tests/test_core_tags.py::TestForLoop::test_recursive tests/test_core_tags.py::TestForLoop::test_recursive_depth tests/test_core_tags.py::TestForLoop::test_recursive_depth0 tests/test_core_tags.py::TestForLoop::test_recursive_empty_loop_iter tests/test_core_tags.py::TestForLoop::test_recursive_lookaround tests/test_core_tags.py::TestForLoop::test_reversed_bug tests/test_core_tags.py::TestForLoop::test_scope tests/test_core_tags.py::TestForLoop::test_scoped_loop_var tests/test_core_tags.py::TestForLoop::test_scoped_special_var tests/test_core_tags.py::TestForLoop::test_scoping_bug tests/test_core_tags.py::TestForLoop::test_simple tests/test_core_tags.py::TestForLoop::test_unpacking tests/test_core_tags.py::TestForLoop::test_varlen tests/test_core_tags.py::TestMacros::test_caller_undefined tests/test_core_tags.py::TestSet::test_namespace_loop tests/test_debug.py::TestDebug::test_syntax_error tests/test_ext.py::TestAutoEscape::test_overlay_scopes tests/test_ext.py::TestExtensions::test_contextreference_node_can_pass_locals tests/test_ext.py::TestExtensions::test_do tests/test_ext.py::TestExtensions::test_loop_controls tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr tests/test_filters.py::TestFilter::test_filter_undefined_in_elif tests/test_filters.py::TestFilter::test_filter_undefined_in_else tests/test_filters.py::TestFilter::test_filter_undefined_in_if tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if tests/test_filters.py::TestFilter::test_groupby tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_groupby_multidot tests/test_filters.py::TestFilter::test_groupby_tuple_index tests/test_imports.py::TestImports::test_exports tests/test_imports.py::TestIncludes::test_context_include_with_overrides tests/test_inheritance.py::TestInheritance::test_required_with_scope tests/test_inheritance.py::TestInheritance::test_scoped_block tests/test_inheritance.py::TestInheritance::test_scoped_block_after_inheritance tests/test_inheritance.py::TestInheritance::test_super_in_scoped_block tests/test_lexnparse.py::TestLexer::test_balancing tests/test_lexnparse.py::TestLexer::test_comments tests/test_lexnparse.py::TestLstripBlocks::test_comment_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_no_lstrip tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_with_manual tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket_compact tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_consume_after_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_consume_before_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_compact tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_with_manual tests/test_lexnparse.py::TestParser::test_comment_syntax tests/test_lexnparse.py::TestParser::test_erb_syntax tests/test_lexnparse.py::TestParser::test_error_messages tests/test_lexnparse.py::TestParser::test_line_syntax tests/test_lexnparse.py::TestParser::test_line_syntax_priority tests/test_lexnparse.py::TestParser::test_php_syntax tests/test_lexnparse.py::TestSyntax::test_bool tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_grouping tests/test_lexnparse.py::TestSyntax::test_inop tests/test_lexnparse.py::TestSyntax::test_localset tests/test_lexnparse.py::TestSyntax::test_notin tests/test_lexnparse.py::TestSyntax::test_test_chaining tests/test_lexnparse.py::TestSyntax::test_tuple_expr tests/test_loader.py::TestModuleLoader::test_log tests/test_nativetypes.py::test_block tests/test_nativetypes.py::test_booleans[{{ None is none }}-True] tests/test_nativetypes.py::test_is_defined_native_return tests/test_nativetypes.py::test_loop_look_alike tests/test_nativetypes.py::test_loops tests/test_nativetypes.py::test_loops_with_ints tests/test_regression.py::TestBug::test_call_with_args tests/test_regression.py::TestBug::test_caller_scoping tests/test_regression.py::TestBug::test_else_loop_bug tests/test_regression.py::TestBug::test_extends_output_bugs tests/test_regression.py::TestBug::test_loop_call_loop tests/test_regression.py::TestBug::test_loop_include tests/test_regression.py::TestBug::test_macro_scoping tests/test_regression.py::TestBug::test_macro_var_bug tests/test_regression.py::TestBug::test_macro_var_bug_advanced tests/test_regression.py::TestBug::test_nested_for_else tests/test_regression.py::TestBug::test_nested_loop_scoping tests/test_regression.py::TestBug::test_old_macro_loop_scoping_bug tests/test_regression.py::TestBug::test_pass_context_block_and_loop tests/test_regression.py::TestBug::test_pass_context_loop_vars tests/test_regression.py::TestBug::test_pass_context_scoped_loop_vars tests/test_regression.py::TestBug::test_pass_context_with_select tests/test_regression.py::TestBug::test_recursive_loop_bug tests/test_regression.py::TestBug::test_recursive_loop_compile tests/test_regression.py::TestBug::test_recursive_loop_filter tests/test_regression.py::TestBug::test_scoped_block_loop_vars tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug_twoframe tests/test_regression.py::TestBug::test_subproperty_if tests/test_regression.py::TestBug::test_variable_reuse tests/test_regression.py::TestCorner::test_assigned_scoping tests/test_regression.py::TestCorner::test_closure_scoping tests/test_runtime.py::test_iterator_not_advanced_early tests/test_runtime.py::test_loop_idx tests/test_runtime.py::test_loop_idx0 tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 1-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 1-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 3-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 3-True] tests/test_tests.py::TestTestsCase::test_defined tests/test_tests.py::TestTestsCase::test_equalto tests/test_tests.py::TestTestsCase::test_escaped tests/test_tests.py::TestTestsCase::test_even tests/test_tests.py::TestTestsCase::test_greaterthan tests/test_tests.py::TestTestsCase::test_in tests/test_tests.py::TestTestsCase::test_lessthan tests/test_tests.py::TestTestsCase::test_lower tests/test_tests.py::TestTestsCase::test_multiple_tests tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas tests/test_tests.py::TestTestsCase::test_types["foo" is callable-False] tests/test_tests.py::TestTestsCase::test_types["foo" is iterable-True] tests/test_tests.py::TestTestsCase::test_types["foo" is mapping-False] tests/test_tests.py::TestTestsCase::test_types["foo" is sequence-True] tests/test_tests.py::TestTestsCase::test_types["foo" is string-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is float-False] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is integer-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is number-True] tests/test_tests.py::TestTestsCase::test_types[0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[0 is false-False] tests/test_tests.py::TestTestsCase::test_types[0 is true-False] tests/test_tests.py::TestTestsCase::test_types[0.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is false-False] tests/test_tests.py::TestTestsCase::test_types[1 is true-False] tests/test_tests.py::TestTestsCase::test_types[1.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is integer-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is number-True] tests/test_tests.py::TestTestsCase::test_types[4.2 is float-True] tests/test_tests.py::TestTestsCase::test_types[42 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[42 is callable-False] tests/test_tests.py::TestTestsCase::test_types[42 is false-False] tests/test_tests.py::TestTestsCase::test_types[42 is float-False] tests/test_tests.py::TestTestsCase::test_types[42 is integer-True] tests/test_tests.py::TestTestsCase::test_types[42 is iterable-False] tests/test_tests.py::TestTestsCase::test_types[42 is mapping-False] tests/test_tests.py::TestTestsCase::test_types[42 is none-False] tests/test_tests.py::TestTestsCase::test_types[42 is number-True] tests/test_tests.py::TestTestsCase::test_types[42 is sequence-False] tests/test_tests.py::TestTestsCase::test_types[42 is string-False] tests/test_tests.py::TestTestsCase::test_types[42 is true-False] tests/test_tests.py::TestTestsCase::test_types[[1, 2, 3] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[[] is callable-False] tests/test_tests.py::TestTestsCase::test_types[[] is iterable-True] tests/test_tests.py::TestTestsCase::test_types[[] is mapping-False] tests/test_tests.py::TestTestsCase::test_types[[] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[complex is number-True] tests/test_tests.py::TestTestsCase::test_types[false is boolean-True] tests/test_tests.py::TestTestsCase::test_types[false is callable-False] tests/test_tests.py::TestTestsCase::test_types[false is false-True] tests/test_tests.py::TestTestsCase::test_types[false is float-False] tests/test_tests.py::TestTestsCase::test_types[false is integer-False] tests/test_tests.py::TestTestsCase::test_types[false is iterable-False] tests/test_tests.py::TestTestsCase::test_types[false is mapping-False] tests/test_tests.py::TestTestsCase::test_types[false is none-False] tests/test_tests.py::TestTestsCase::test_types[false is number-True] tests/test_tests.py::TestTestsCase::test_types[false is sequence-False] tests/test_tests.py::TestTestsCase::test_types[false is string-False] tests/test_tests.py::TestTestsCase::test_types[false is true-False] tests/test_tests.py::TestTestsCase::test_types[mydict is mapping-True] tests/test_tests.py::TestTestsCase::test_types[none is boolean-False] tests/test_tests.py::TestTestsCase::test_types[none is callable-False] tests/test_tests.py::TestTestsCase::test_types[none is false-False] tests/test_tests.py::TestTestsCase::test_types[none is float-False] tests/test_tests.py::TestTestsCase::test_types[none is integer-False] tests/test_tests.py::TestTestsCase::test_types[none is iterable-False] tests/test_tests.py::TestTestsCase::test_types[none is mapping-False] tests/test_tests.py::TestTestsCase::test_types[none is none-True] tests/test_tests.py::TestTestsCase::test_types[none is number-False] tests/test_tests.py::TestTestsCase::test_types[none is sequence-False] tests/test_tests.py::TestTestsCase::test_types[none is string-False] tests/test_tests.py::TestTestsCase::test_types[none is true-False] tests/test_tests.py::TestTestsCase::test_types[range is callable-True] tests/test_tests.py::TestTestsCase::test_types[range(5) is iterable-True] tests/test_tests.py::TestTestsCase::test_types[true is boolean-True] tests/test_tests.py::TestTestsCase::test_types[true is false-False] tests/test_tests.py::TestTestsCase::test_types[true is float-False] tests/test_tests.py::TestTestsCase::test_types[true is integer-False] tests/test_tests.py::TestTestsCase::test_types[true is none-False] tests/test_tests.py::TestTestsCase::test_types[true is number-True] tests/test_tests.py::TestTestsCase::test_types[true is string-False] tests/test_tests.py::TestTestsCase::test_types[true is true-True] tests/test_tests.py::TestTestsCase::test_types[{} is callable-False] tests/test_tests.py::TestTestsCase::test_types[{} is iterable-True] tests/test_tests.py::TestTestsCase::test_types[{} is mapping-True] tests/test_tests.py::TestTestsCase::test_types[{} is sequence-True] tests/test_tests.py::TestTestsCase::test_upper tests/test_tests.py::test_name_undefined tests/test_tests.py::test_name_undefined_in_if -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo.
+
+[Output truncated. Use view_range=[53, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 65 lines.]
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ca7e10ee.txt.**
+
+/tmp/prompt_ca7e10ee.txt (lines 221-440)
+
+<details>
+<summary>5 lines</summary>
+
+```diff
+
+diff --git a/tmp/prompt_ca7e10ee.txt b/tmp/prompt_ca7e10ee.txt
+index 0000000..0000000 100644
+--- a/tmp/prompt_ca7e10ee.txt
++++ b/tmp/prompt_ca7e10ee.txt
+@@ -221,220 +221,220 @@
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### 💬 Copilot
+
+The issue is clear: parser keywords are being tokenized like plain names. I’m checking the relevant lexer/parser code and the targeted tests together so I can patch the smallest place that restores the contract.
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ca7e10ee.txt.**
+
+/tmp/prompt_ca7e10ee.txt (lines 53-120)
+
+<details>
+<summary>13 lines</summary>
+
+```
+53.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo.
+56. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+57.    docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables tests/test_api.py::TestStreaming::test_basic_streaming tests/test_api.py::TestStreaming::test_buffered_streaming tests/test_api.py::TestUndefined::test_chainable_undefined tests/test_api.py::TestUndefined::test_debug_undefined tests/test_api.py::TestUndefined::test_default_undefined tests/test_api.py::TestUndefined::test_logging_undefined tests/test_api.py::TestUndefined::test_strict_undefined tests/test_async.py::TestAsyncForLoop::test_awaitable_property_slicing tests/test_async.py::TestAsyncForLoop::test_call_in_loop tests/test_async.py::TestAsyncForLoop::test_changed tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>0] tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>1] tests/test_async.py::TestAsyncForLoop::test_context_vars[auto_aiter] tests/test_async.py::TestAsyncForLoop::test_context_vars[iter] tests/test_async.py::TestAsyncForLoop::test_context_vars[reversed] tests/test_async.py::TestAsyncForLoop::test_cycling tests/test_async.py::TestAsyncForLoop::test_else tests/test_async.py::TestAsyncForLoop::test_empty_blocks tests/test_async.py::TestAsyncForLoop::test_lookaround tests/test_async.py::TestAsyncForLoop::test_loop_errors[asyncio] tests/test_async.py::TestAsyncForLoop::test_loop_errors[trio] tests/test_async.py::TestAsyncForLoop::test_loop_filter tests/test_async.py::TestAsyncForLoop::test_looploop tests/test_async.py::TestAsyncForLoop::test_noniter tests/test_async.py::TestAsyncForLoop::test_nonrecursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_recursive tests/test_async.py::TestAsyncForLoop::test_recursive_depth tests/test_async.py::TestAsyncForLoop::test_recursive_depth0 tests/test_async.py::TestAsyncForLoop::test_recursive_empty_loop_iter tests/test_async.py::TestAsyncForLoop::test_recursive_lookaround tests/test_async.py::TestAsyncForLoop::test_recursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_reversed_bug tests/test_async.py::TestAsyncForLoop::test_scope tests/test_async.py::TestAsyncForLoop::test_scoped_loop_var tests/test_async.py::TestAsyncForLoop::test_scoped_special_var tests/test_async.py::TestAsyncForLoop::test_scoping_bug tests/test_async.py::TestAsyncForLoop::test_simple tests/test_async.py::TestAsyncForLoop::test_unpacking tests/test_async.py::TestAsyncForLoop::test_varlen tests/test_async.py::TestAsyncImports::test_exports[asyncio] tests/test_async.py::TestAsyncImports::test_exports[trio] tests/test_async.py::TestAsyncIncludes::test_context_include_with_overrides tests/test_async.py::test_async_generate tests/test_async.py::test_async_iteration_in_templates tests/test_async.py::test_async_iteration_in_templates_extended tests/test_async.py::test_basic_async[asyncio] tests/test_async.py::test_basic_async[trio] tests/test_async.py::test_basic_generate_async[asyncio] tests/test_async.py::test_basic_generate_async[trio] tests/test_async.py::test_chainable_undefined_aiter[asyncio] tests/test_async.py::test_chainable_undefined_aiter[trio] tests/test_async_filters.py::test_groupby[<lambda>0] tests/test_async_filters.py::test_groupby[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_groupby_multidot[<lambda>0] tests/test_async_filters.py::test_groupby_multidot[<lambda>1] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>0] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>1] tests/test_compile.py::test_loop_set_vars_unpacking_deterministic tests/test_core_tags.py::TestForLoop::test_call_in_loop tests/test_core_tags.py::TestForLoop::test_changed tests/test_core_tags.py::TestForLoop::test_context_vars tests/test_core_tags.py::TestForLoop::test_cycling tests/test_core_tags.py::TestForLoop::test_else tests/test_core_tags.py::TestForLoop::test_else_scoping_item tests/test_core_tags.py::TestForLoop::test_empty_blocks tests/test_core_tags.py::TestForLoop::test_intended_scoping_with_set tests/test_core_tags.py::TestForLoop::test_lookaround tests/test_core_tags.py::TestForLoop::test_loop_errors tests/test_core_tags.py::TestForLoop::test_loop_filter tests/test_core_tags.py::TestForLoop::test_looploop tests/test_core_tags.py::TestForLoop::test_noniter tests/test_core_tags.py::TestForLoop::test_recursive tests/test_core_tags.py::TestForLoop::test_recursive_depth tests/test_core_tags.py::TestForLoop::test_recursive_depth0 tests/test_core_tags.py::TestForLoop::test_recursive_empty_loop_iter tests/test_core_tags.py::TestForLoop::test_recursive_lookaround tests/test_core_tags.py::TestForLoop::test_reversed_bug tests/test_core_tags.py::TestForLoop::test_scope tests/test_core_tags.py::TestForLoop::test_scoped_loop_var tests/test_core_tags.py::TestForLoop::test_scoped_special_var tests/test_core_tags.py::TestForLoop::test_scoping_bug tests/test_core_tags.py::TestForLoop::test_simple tests/test_core_tags.py::TestForLoop::test_unpacking tests/test_core_tags.py::TestForLoop::test_varlen tests/test_core_tags.py::TestMacros::test_caller_undefined tests/test_core_tags.py::TestSet::test_namespace_loop tests/test_debug.py::TestDebug::test_syntax_error tests/test_ext.py::TestAutoEscape::test_overlay_scopes tests/test_ext.py::TestExtensions::test_contextreference_node_can_pass_locals tests/test_ext.py::TestExtensions::test_do tests/test_ext.py::TestExtensions::test_loop_controls tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr tests/test_filters.py::TestFilter::test_filter_undefined_in_elif tests/test_filters.py::TestFilter::test_filter_undefined_in_else tests/test_filters.py::TestFilter::test_filter_undefined_in_if tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if tests/test_filters.py::TestFilter::test_groupby tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_groupby_multidot tests/test_filters.py::TestFilter::test_groupby_tuple_index tests/test_imports.py::TestImports::test_exports tests/test_imports.py::TestIncludes::test_context_include_with_overrides tests/test_inheritance.py::TestInheritance::test_required_with_scope tests/test_inheritance.py::TestInheritance::test_scoped_block tests/test_inheritance.py::TestInheritance::test_scoped_block_after_inheritance tests/test_inheritance.py::TestInheritance::test_super_in_scoped_block tests/test_lexnparse.py::TestLexer::test_balancing tests/test_lexnparse.py::TestLexer::test_comments tests/test_lexnparse.py::TestLstripBlocks::test_comment_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_no_lstrip tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_with_manual tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket_compact tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_consume_after_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_consume_before_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_compact tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_with_manual tests/test_lexnparse.py::TestParser::test_comment_syntax tests/test_lexnparse.py::TestParser::test_erb_syntax tests/test_lexnparse.py::TestParser::test_error_messages tests/test_lexnparse.py::TestParser::test_line_syntax tests/test_lexnparse.py::TestParser::test_line_syntax_priority tests/test_lexnparse.py::TestParser::test_php_syntax tests/test_lexnparse.py::TestSyntax::test_bool tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_grouping tests/test_lexnparse.py::TestSyntax::test_inop tests/test_lexnparse.py::TestSyntax::test_localset tests/test_lexnparse.py::TestSyntax::test_notin tests/test_lexnparse.py::TestSyntax::test_test_chaining tests/test_lexnparse.py::TestSyntax::test_tuple_expr tests/test_loader.py::TestModuleLoader::test_log tests/test_nativetypes.py::test_block tests/test_nativetypes.py::test_booleans[{{ None is none }}-True] tests/test_nativetypes.py::test_is_defined_native_return tests/test_nativetypes.py::test_loop_look_alike tests/test_nativetypes.py::test_loops tests/test_nativetypes.py::test_loops_with_ints tests/test_regression.py::TestBug::test_call_with_args tests/test_regression.py::TestBug::test_caller_scoping tests/test_regression.py::TestBug::test_else_loop_bug tests/test_regression.py::TestBug::test_extends_output_bugs tests/test_regression.py::TestBug::test_loop_call_loop tests/test_regression.py::TestBug::test_loop_include tests/test_regression.py::TestBug::test_macro_scoping tests/test_regression.py::TestBug::test_macro_var_bug tests/test_regression.py::TestBug::test_macro_var_bug_advanced tests/test_regression.py::TestBug::test_nested_for_else tests/test_regression.py::TestBug::test_nested_loop_scoping tests/test_regression.py::TestBug::test_old_macro_loop_scoping_bug tests/test_regression.py::TestBug::test_pass_context_block_and_loop tests/test_regression.py::TestBug::test_pass_context_loop_vars tests/test_regression.py::TestBug::test_pass_context_scoped_loop_vars tests/test_regression.py::TestBug::test_pass_context_with_select tests/test_regression.py::TestBug::test_recursive_loop_bug tests/test_regression.py::TestBug::test_recursive_loop_compile tests/test_regression.py::TestBug::test_recursive_loop_filter tests/test_regression.py::TestBug::test_scoped_block_loop_vars tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug_twoframe tests/test_regression.py::TestBug::test_subproperty_if tests/test_regression.py::TestBug::test_variable_reuse tests/test_regression.py::TestCorner::test_assigned_scoping tests/test_regression.py::TestCorner::test_closure_scoping tests/test_runtime.py::test_iterator_not_advanced_early tests/test_runtime.py::test_loop_idx tests/test_runtime.py::test_loop_idx0 tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 1-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 1-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 3-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 3-True] tests/test_tests.py::TestTestsCase::test_defined tests/test_tests.py::TestTestsCase::test_equalto tests/test_tests.py::TestTestsCase::test_escaped tests/test_tests.py::TestTestsCase::test_even tests/test_tests.py::TestTestsCase::test_greaterthan tests/test_tests.py::TestTestsCase::test_in tests/test_tests.py::TestTestsCase::test_lessthan tests/test_tests.py::TestTestsCase::test_lower tests/test_tests.py::TestTestsCase::test_multiple_tests tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas tests/test_tests.py::TestTestsCase::test_types["foo" is callable-False] tests/test_tests.py::TestTestsCase::test_types["foo" is iterable-True] tests/test_tests.py::TestTestsCase::test_types["foo" is mapping-False] tests/test_tests.py::TestTestsCase::test_types["foo" is sequence-True] tests/test_tests.py::TestTestsCase::test_types["foo" is string-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is float-False] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is integer-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is number-True] tests/test_tests.py::TestTestsCase::test_types[0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[0 is false-False] tests/test_tests.py::TestTestsCase::test_types[0 is true-False] tests/test_tests.py::TestTestsCase::test_types[0.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is false-False] tests/test_tests.py::TestTestsCase::test_types[1 is true-False] tests/test_tests.py::TestTestsCase::test_types[1.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is integer-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is number-True] tests/test_tests.py::TestTestsCase::test_types[4.2 is float-True] tests/test_tests.py::TestTestsCase::test_types[42 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[42 is callable-False] tests/test_tests.py::TestTestsCase::test_types[42 is false-False] tests/test_tests.py::TestTestsCase::test_types[42 is float-False] tests/test_tests.py::TestTestsCase::test_types[42 is integer-True] tests/test_tests.py::TestTestsCase::test_types[42 is iterable-False] tests/test_tests.py::TestTestsCase::test_types[42 is mapping-False] tests/test_tests.py::TestTestsCase::test_types[42 is none-False] tests/test_tests.py::TestTestsCase::test_types[42 is number-True] tests/test_tests.py::TestTestsCase::test_types[42 is sequence-False] tests/test_tests.py::TestTestsCase::test_types[42 is string-False] tests/test_tests.py::TestTestsCase::test_types[42 is true-False] tests/test_tests.py::TestTestsCase::test_types[[1, 2, 3] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[[] is callable-False] tests/test_tests.py::TestTestsCase::test_types[[] is iterable-True] tests/test_tests.py::TestTestsCase::test_types[[] is mapping-False] tests/test_tests.py::TestTestsCase::test_types[[] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[complex is number-True] tests/test_tests.py::TestTestsCase::test_types[false is boolean-True] tests/test_tests.py::TestTestsCase::test_types[false is callable-False] tests/test_tests.py::TestTestsCase::test_types[false is false-True] tests/test_tests.py::TestTestsCase::test_types[false is float-False] tests/test_tests.py::TestTestsCase::test_types[false is integer-False] tests/test_tests.py::TestTestsCase::test_types[false is iterable-False] tests/test_tests.py::TestTestsCase::test_types[false is mapping-False] tests/test_tests.py::TestTestsCase::test_types[false is none-False] tests/test_tests.py::TestTestsCase::test_types[false is number-True] tests/test_tests.py::TestTestsCase::test_types[false is sequence-False] tests/test_tests.py::TestTestsCase::test_types[false is string-False] tests/test_tests.py::TestTestsCase::test_types[false is true-False] tests/test_tests.py::TestTestsCase::test_types[mydict is mapping-True] tests/test_tests.py::TestTestsCase::test_types[none is boolean-False] tests/test_tests.py::TestTestsCase::test_types[none is callable-False] tests/test_tests.py::TestTestsCase::test_types[none is false-False] tests/test_tests.py::TestTestsCase::test_types[none is float-False] tests/test_tests.py::TestTestsCase::test_types[none is integer-False] tests/test_tests.py::TestTestsCase::test_types[none is iterable-False] tests/test_tests.py::TestTestsCase::test_types[none is mapping-False] tests/test_tests.py::TestTestsCase::test_types[none is none-True] tests/test_tests.py::TestTestsCase::test_types[none is number-False] tests/test_tests.py::TestTestsCase::test_types[none is sequence-False] tests/test_tests.py::TestTestsCase::test_types[none is string-False] tests/test_tests.py::TestTestsCase::test_types[none is true-False] tests/test_tests.py::TestTestsCase::test_types[range is callable-True] tests/test_tests.py::TestTestsCase::test_types[range(5) is iterable-True] tests/test_tests.py::TestTestsCase::test_types[true is boolean-True] tests/test_tests.py::TestTestsCase::test_types[true is false-False] tests/test_tests.py::TestTestsCase::test_types[true is float-False] tests/test_tests.py::TestTestsCase::test_types[true is integer-False] tests/test_tests.py::TestTestsCase::test_types[true is none-False] tests/test_tests.py::TestTestsCase::test_types[true is number-True] tests/test_tests.py::TestTestsCase::test_types[true is string-False] tests/test_tests.py::TestTestsCase::test_types[true is true-True] tests/test_tests.py::TestTestsCase::test_types[{} is callable-False] tests/test_tests.py::TestTestsCase::test_types[{} is iterable-True] tests/test_tests.py::TestTestsCase::test_types[{} is mapping-True] tests/test_tests.py::TestTestsCase::test_types[{} is sequence-True] tests/test_tests.py::TestTestsCase::test_upper tests/test_tests.py::test_name_undefined tests/test_tests.py::test_name_undefined_in_if -xvs"
+58. 5. **Iterate** until all tests pass.
+59. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo && git diff` to output the final patch.
+60. 
+61. IMPORTANT:
+62. - Only modify files necessary to fix the bug.
+63. - Do NOT refactor or change unrelated code.
+64. - Ensure ALL existing tests still pass.
+65.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "expected token 'in', got 'in'|expected token .* got 'and'|got 'is'|TOKEN_.*IN|operators|keyword",
+  "path": "/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo",
+  "output_mode": "content",
+  "glob": "src/**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (20.8 KB). Saved to: /tmp/copilot-tool-output-1776835396157-ym40mc.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/utils.py:747:    initialized from a dictionary or with keyword arguments."""
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/environment.py:322:        #   passed by keyword rather than position.  However it's important to
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/re
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo
+
+<details>
+<summary>25 matches</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/nativetypes.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/visitor.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/utils.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/async_utils.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/idtracking.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/optimizer.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/tests.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/defaults.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/environment.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/runtime.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/_identifier.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/bccache.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/loaders.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/sandbox.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/meta.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/__init__.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/compiler.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/constants.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/filters.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/nodes.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/ext.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/exceptions.py
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/debug.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "\\b(in|and|or|not|is)\\b",
+  "path": "/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (314.1 KB). Saved to: /tmp/copilot-tool-output-1776835396175-49qtdw.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/nativetypes.py:18:    the result is a single node, its value is returned. Otherwise, the
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/nativetypes.py:20:    :func:`ast.literal_eval`, the parsed value is returned. Otherwise,
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Implements a Jinja / Python combination lexer. The ``Lexer`` class
+2. is used to do some preprocessing. It filters out invalid operators like
+3. the bitshift operators we don't allow in templates. It separates
+4. template code and python code in expressions.
+5. """
+6. 
+7. import re
+8. import typing as t
+9. from ast import literal_eval
+10. from collections import deque
+11. from sys import intern
+12. 
+13. from ._identifier import keyword_pattern as keyword_re
+14. from ._identifier import pattern as name_re
+15. from .exceptions import TemplateSyntaxError
+16. from .utils import LRUCache
+17. 
+18. if t.TYPE_CHECKING:
+19.     import typing_extensions as te
+20. 
+21.     from .environment import Environment
+22. 
+23. # cache for the lexers. Exists in order to be able to have multiple
+24. # environments with the same lexer
+25. _lexer_cache: t.MutableMapping[tuple, "Lexer"] = LRUCache(50)  # type: ignore
+26. 
+27. # static regular expressions
+28. whitespace_re = re.compile(r"\s+")
+29. newline_re = re.compile(r"(\r\n|\r|\n)")
+30. string_re = re.compile(
+31.     r"('([^'\\]*(?:\\.[^'\\]*)*)'" r'|"([^"\\]*(?:\\.[^"\\]*)*)")', re.S
+32. )
+33. integer_re = re.compile(
+34.     r"""
+35.     (
+36.         0b(_?[0-1])+ # binary
+37.     |
+38.         0o(_?[0-7])+ # octal
+39.     |
+40.         0x(_?[\da-f])+ # hex
+41.     |
+42.         [1-9](_?\d)* # decimal
+43.     |
+44.         0(_?0)* # decimal zero
+45.     )
+46.     """,
+47.     re.IGNORECASE | re.VERBOSE,
+48. )
+49. float_re = re.compile(
+50.     r"""
+51.     (?<!\.)  # doesn't start with a .
+52.     (\d+_)*\d+  # digits, possibly _ separated
+53.     (
+54.         (\.(\d+_)*\d+)?  # optional fractional part
+55.         e[+\-]?(\d+_)*\d+  # exponent part
+56.     |
+57.         \.(\d+_)*\d+  # required fractional part
+58.     )
+59.     """,
+60.     re.IGNORECASE | re.VERBOSE,
+61. )
+62. 
+63. # internal the tokens and keep references to them
+64. TOKEN_ADD = intern("add")
+65. TOKEN_ASSIGN = intern("assign")
+66. TOKEN_COLON = intern("colon")
+67. TOKEN_COMMA = intern("comma")
+68. TOKEN_DIV = intern("div")
+69. TOKEN_DOT = intern("dot")
+70. TOKEN_EQ = intern("eq")
+71. TOKEN_FLOORDIV = intern("floordiv")
+72. TOKEN_GT = intern("gt")
+73. TOKEN_GTEQ = intern("gteq")
+74. TOKEN_LBRACE = intern("lbrace")
+75. TOKEN_LBRACKET = intern("lbracket")
+76. TOKEN_LPAREN = intern("lparen")
+77. TOKEN_LT = intern("lt")
+78. TOKEN_LTEQ = intern("lteq")
+79. TOKEN_MOD = intern("mod")
+80. TOKEN_MUL = intern("mul")
+81. TOKEN_NE = intern("ne")
+82. TOKEN_PIPE = intern("pipe")
+83. TOKEN_POW = intern("pow")
+84. TOKEN_RBRACE = intern("rbrace")
+85. TOKEN_RBRACKET = intern("rbracket")
+86. TOKEN_RPAREN = intern("rparen")
+87. TOKEN_SEMICOLON = intern("semicolon")
+88. TOKEN_SUB = intern("sub")
+89. TOKEN_TILDE = intern("tilde")
+90. TOKEN_WHITESPACE = intern("whitespace")
+91. TOKEN_FLOAT = intern("float")
+92. TOKEN_INTEGER = intern("integer")
+93. TOKEN_NAME = intern("name")
+94. TOKEN_STRING = intern("string")
+95. TOKEN_OPERATOR = intern("operator")
+96. TOKEN_BLOCK_BEGIN = intern("block_begin")
+97. TOKEN_BLOCK_END = intern("block_end")
+98. TOKEN_VARIABLE_BEGIN = intern("variable_begin")
+99. TOKEN_VARIABLE_END = intern("variable_end")
+100. TOKEN_RAW_BEGIN = intern("raw_begin")
+101. TOKEN_RAW_END = intern("raw_end")
+102. TOKEN_COMMENT_BEGIN = intern("comment_begin")
+103. TOKEN_COMMENT_END = intern("comment_end")
+104. TOKEN_COMMENT = intern("comment")
+105. TOKEN_LINESTATEMENT_BEGIN = intern("linestatement_begin")
+106. TOKEN_LINESTATEMENT_END = intern("linestatement_end")
+107. TOKEN_LINECOMMENT_BEGIN = intern("linecomment_begin")
+108. TOKEN_LINECOMMENT_END = intern("linecomment_end")
+109. TOKEN_LINECOMMENT = intern("linecomment")
+110. TOKEN_DATA = intern("data")
+111. TOKEN_INITIAL = intern("initial")
+112. TOKEN_EOF = intern("eof")
+113. 
+114. # bind operators to token types
+115. operators = {
+116.     "+": TOKEN_ADD,
+117.     "-": TOKEN_SUB,
+118.     "/": TOKEN_DIV,
+119.     "//": TOKEN_FLOORDIV,
+120.     "*": TOKEN_MUL,
+121.     "%": TOKEN_MOD,
+122.     "**": TOKEN_POW,
+123.     "~": TOKEN_TILDE,
+124.     "[": TOKEN_LBRACKET,
+125.     "]": TOKEN_RBRACKET,
+126.     "(": TOKEN_LPAREN,
+127.     ")": TOKEN_RPAREN,
+128.     "{": TOKEN_LBRACE,
+129.     "}": TOKEN_RBRACE,
+130.     "==": TOKEN_EQ,
+131.     "!=": TOKEN_NE,
+132.     ">": TOKEN_GT,
+133.     ">=": TOKEN_GTEQ,
+134.     "<": TOKEN_LT,
+135.     "<=": TOKEN_LTEQ,
+136.     "=": TOKEN_ASSIGN,
+137.     ".": TOKEN_DOT,
+138.     ":": TOKEN_COLON,
+139.     "|": TOKEN_PIPE,
+140.     ",": TOKEN_COMMA,
+141.     ";": TOKEN_SEMICOLON,
+142. }
+143. 
+144. reverse_operators = {v: k for k, v in operators.items()}
+145. assert len(operators) == len(reverse_operators), "operators dropped"
+146. operator_re = re.compile(
+147.     f"({'|'.join(re.escape(x) for x in sorted(operators, key=lambda x: -len(x)))})"
+148. )
+149. 
+150. ignored_tokens = frozenset(
+151.     [
+152.         TOKEN_COMMENT_BEGIN,
+153.         TOKEN_COMMENT,
+154.         TOKEN_COMMENT_END,
+155.         TOKEN_WHITESPACE,
+156.         TOKEN_LINECOMMENT_BEGIN,
+157.         TOKEN_LINECOMMENT_END,
+158.         TOKEN_LINECOMMENT,
+159.     ]
+160. )
+161. ignore_if_empty = frozenset(
+162.     [TOKEN_WHITESPACE, TOKEN_DATA, TOKEN_COMMENT, TOKEN_LINECOMMENT]
+163. )
+164. 
+165. 
+166. def _describe_token_type(token_type: str) -> str:
+167.     if token_type in reverse_operators:
+168.         return reverse_operators[token_type]
+169. 
+170.     return {
+171.         TOKEN_COMMENT_BEGIN: "begin of comment",
+172.         TOKEN_COMMENT_END: "end of comment",
+173.         TOKEN_COMMENT: "comment",
+174.         TOKEN_LINECOMMENT: "comment",
+175.         TOKEN_BLOCK_BEGIN: "begin of statement block",
+176.         TOKEN_BLOCK_END: "end of statement block",
+177.         TOKEN_VARIABLE_BEGIN: "begin of print statement",
+178.         TOKEN_VARIABLE_END: "end of print statement",
+179.         TOKEN_LINESTATEMENT_BEGIN: "begin of line statement",
+180.         TOKEN_LINESTATEMENT_END: "end of line statement",
+181.         TOKEN_DATA: "template data / text",
+182.         TOKEN_EOF: "end of template",
+183.     }.get(token_type, token_type)
+184. 
+185. 
+186. def describe_token(token: "Token") -> str:
+187.     """Returns a description of the token."""
+188.     if token.type == TOKEN_NAME:
+189.         return token.value
+190. 
+191.     return _describe_token_type(token.type)
+192. 
+193. 
+194. def describe_token_expr(expr: str) -> str:
+195.     """Like `describe_token` but for token expressions."""
+196.     if ":" in expr:
+197.         type, value = expr.split(":", 1)
+198. 
+199.         if type == TOKEN_NAME:
+200.             return value
+201.     else:
+202.         type = expr
+203. 
+204.     return _describe_token_type(type)
+205. 
+206. 
+207. def count_newlines(value: str) -> int:
+208.     """Count the number of newline characters in the string.  This is
+209.     useful for extensions that filter a stream.
+210.     """
+211.     return len(newline_re.findall(value))
+212. 
+213. 
+214. def compile_rules(environment: "Environment") -> list[tuple[str, str]]:
+215.     """Compiles all the rules from the environment into a list of rules."""
+216.     e = re.escape
+217.     rules = [
+218.         (
+219.             len(environment.comment_start_string),
+220.             TOKEN_COMMENT_BEGIN,
+221.             e(environment.comment_start_string),
+222.         ),
+223.         (
+224.             len(environment.block_start_string),
+225.             TOKEN_BLOCK_BEGIN,
+226.             e(environment.block_start_string),
+227.         ),
+228.         (
+229.             len(environment.variable_start_string),
+230.             TOKEN_VARIABLE_BEGIN,
+231.             e(environment.variable_start_string),
+232.         ),
+233.     ]
+234. 
+235.     if environment.line_statement_prefix is not None:
+236.         rules.append(
+237.             (
+238.                 len(environment.line_statement_prefix),
+239.                 TOKEN_LINESTATEMENT_BEGIN,
+240.                 r"^[ \t\v]*" + e(environment.line_statement_prefix),
+241.             )
+242.         )
+243.     if environment.line_comment_prefix is not None:
+244.         rules.append(
+245.             (
+246.                 len(environment.line_comment_prefix),
+247.                 TOKEN_LINECOMMENT_BEGIN,
+248.                 r"(?:^|(?<=\S))[^\S\r\n]*" + e(environment.line_comment_prefix),
+249.             )
+250.         )
+251. 
+252.     return [x[1:] for x in sorted(rules, reverse=True)]
+253. 
+254. 
+255. class Failure:
+256.     """Class that raises a `TemplateSyntaxError` if called.
+257.     Used by the `Lexer` to specify known errors.
+258.     """
+259. 
+260.     def __init__(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Parse tokens from the lexer into nodes for the compiler."""
+2. 
+3. import typing
+4. import typing as t
+5. 
+6. from . import nodes
+7. from .exceptions import TemplateAssertionError
+8. from .exceptions import TemplateSyntaxError
+9. from .lexer import describe_token
+10. from .lexer import describe_token_expr
+11. 
+12. if t.TYPE_CHECKING:
+13.     import typing_extensions as te
+14. 
+15.     from .environment import Environment
+16. 
+17. _ImportInclude = t.TypeVar("_ImportInclude", nodes.Import, nodes.Include)
+18. _MacroCall = t.TypeVar("_MacroCall", nodes.Macro, nodes.CallBlock)
+19. 
+20. _statement_keywords = frozenset(
+21.     [
+22.         "for",
+23.         "if",
+24.         "block",
+25.         "extends",
+26.         "print",
+27.         "macro",
+28.         "include",
+29.         "from",
+30.         "import",
+31.         "set",
+32.         "with",
+33.         "autoescape",
+34.     ]
+35. )
+36. _compare_operators = frozenset(["eq", "ne", "lt", "lteq", "gt", "gteq"])
+37. 
+38. _math_nodes: dict[str, type[nodes.Expr]] = {
+39.     "add": nodes.Add,
+40.     "sub": nodes.Sub,
+41.     "mul": nodes.Mul,
+42.     "div": nodes.Div,
+43.     "floordiv": nodes.FloorDiv,
+44.     "mod": nodes.Mod,
+45. }
+46. 
+47. 
+48. class Parser:
+49.     """This is the central parsing class Jinja uses.  It's passed to
+50.     extensions and can be used to parse expressions or statements.
+51.     """
+52. 
+53.     def __init__(
+54.         self,
+55.         environment: "Environment",
+56.         source: str,
+57.         name: str | None = None,
+58.         filename: str | None = None,
+59.         state: str | None = None,
+60.     ) -> None:
+61.         self.environment = environment
+62.         self.stream = environment._tokenize(source, name, filename, state)
+63.         self.name = name
+64.         self.filename = filename
+65.         self.closed = False
+66.         self.extensions: dict[
+67.             str, t.Callable[[Parser], nodes.Node | list[nodes.Node]]
+68.         ] = {}
+69.         for extension in environment.iter_extensions():
+70.             for tag in extension.tags:
+71.                 self.extensions[tag] = extension.parse
+72.         self._last_identifier = 0
+73.         self._tag_stack: list[str] = []
+74.         self._end_token_stack: list[tuple[str, ...]] = []
+75. 
+76.     def fail(
+77.         self,
+78.         msg: str,
+79.         lineno: int | None = None,
+80.         exc: type[TemplateSyntaxError] = TemplateSyntaxError,
+81.     ) -> "te.NoReturn":
+82.         """Convenience method that raises `exc` with the message, passed
+83.         line number or last line number as well as the current name and
+84.         filename.
+85.         """
+86.         if lineno is None:
+87.             lineno = self.stream.current.lineno
+88.         raise exc(msg, lineno, self.name, self.filename)
+89. 
+90.     def _fail_ut_eof(
+91.         self,
+92.         name: str | None,
+93.         end_token_stack: list[tuple[str, ...]],
+94.         lineno: int | None,
+95.     ) -> "te.NoReturn":
+96.         expected: set[str] = set()
+97.         for exprs in end_token_stack:
+98.             expected.update(map(describe_token_expr, exprs))
+99.         if end_token_stack:
+100.             currently_looking: str | None = " or ".join(
+101.                 map(repr, map(describe_token_expr, end_token_stack[-1]))
+102.             )
+103.         else:
+104.             currently_looking = None
+105. 
+106.         if name is None:
+107.             message = ["Unexpected end of template."]
+108.         else:
+109.             message = [f"Encountered unknown tag {name!r}."]
+110. 
+111.         if currently_looking:
+112.             if name is not None and name in expected:
+113.                 message.append(
+114.                     "You probably made a nesting mistake. Jinja is expecting this tag,"
+115.                     f" but currently looking for {currently_looking}."
+116.                 )
+117.             else:
+118.                 message.append(
+119.                     f"Jinja was looking for the following tags: {currently_looking}."
+120.                 )
+121. 
+122.         if self._tag_stack:
+123.             message.append(
+124.                 "The innermost block that needs to be closed is"
+125.                 f" {self._tag_stack[-1]!r}."
+126.             )
+127. 
+128.         self.fail(" ".join(message), lineno)
+129. 
+130.     def fail_unknown_tag(self, name: str, lineno: int | None = None) -> "te.NoReturn":
+131.         """Called if the parser encounters an unknown tag.  Tries to fail
+132.         with a human readable error message that could help to identify
+133.         the problem.
+134.         """
+135.         self._fail_ut_eof(name, self._end_token_stack, lineno)
+136. 
+137.     def fail_eof(
+138.         self,
+139.         end_tokens: tuple[str, ...] | None = None,
+140.         lineno: int | None = None,
+141.     ) -> "te.NoReturn":
+142.         """Like fail_unknown_tag but for end of template situations."""
+143.         stack = list(self._end_token_stack)
+144.         if end_tokens is not None:
+145.             stack.append(end_tokens)
+146.         self._fail_ut_eof(None, stack, lineno)
+147. 
+148.     def is_tuple_end(self, extra_end_rules: tuple[str, ...] | None = None) -> bool:
+149.         """Are we at the end of a tuple?"""
+150.         if self.stream.current.type in ("variable_end", "block_end", "rparen"):
+151.             return True
+152.         elif extra_end_rules is not None:
+153.             return self.stream.current.test_any(extra_end_rules)  # type: ignore
+154.         return False
+155. 
+156.     def free_identifier(self, lineno: int | None = None) -> nodes.InternalName:
+157.         """Return a new free identifier as :class:`~jinja2.nodes.InternalName`."""
+158.         self._last_identifier += 1
+159.         rv = object.__new__(nodes.InternalName)
+160.         nodes.Node.__init__(rv, f"fi{self._last_identifier}", lineno=lineno)
+161.         return rv
+162. 
+163.     def parse_statement(self) -> nodes.Node | list[nodes.Node]:
+164.         """Parse a single statement."""
+165.         token = self.stream.current
+166.         if token.type != "name":
+167.             self.fail("tag name expected", token.lineno)
+168.         self._tag_stack.append(token.value)
+169.         pop_tag = True
+170.         try:
+171.             if token.value in _statement_keywords:
+172.                 f = getattr(self, f"parse_{self.stream.current.value}")
+173.                 return f()  # type: ignore
+174.             if token.value == "call":
+175.                 return self.parse_call_block()
+176.             if token.value == "filter":
+177.                 return self.parse_filter_block()
+178.             ext = self.extensions.get(token.value)
+179.             if ext is not None:
+180.                 return ext(self)
+181. 
+182.             # did not work out, remove the token we pushed by accident
+183.             # from the stack so that the unknown tag fail function can
+184.             # produce a proper error message.
+185.             self._tag_stack.pop()
+186.             pop_tag = False
+187.             self.fail_unknown_tag(token.value, token.lineno)
+188.         finally:
+189.             if pop_tag:
+190.                 self._tag_stack.pop()
+191. 
+192.     def parse_statements(
+193.         self, end_tokens: tuple[str, ...], drop_needle: bool = False
+194.     ) -> list[nodes.Node]:
+195.         """Parse multiple statements into a list until one of the end tokens
+196.         is reached.  This is used to parse the body of statements as it also
+197.         parses template data if appropriate.  The parser checks first if the
+198.         current token is a colon and skips it if there is one.  Then it checks
+199.         for the block end and parses until if one of the `end_tokens` is
+200.         reached.  Per default the active token in the stream at the end of
+201.         the call is the matched end token.  If this is not wanted `drop_needle`
+202.         can be set to `True` and the end token is removed.
+203.         """
+204.         # the first token may be a colon for python compatibility
+205.         self.stream.skip_if("colon")
+206. 
+207.         # in the future it would be possible to add whole code sections
+208.         # by adding some sort of end of statement token and parsing those here.
+209.         self.stream.expect("block_end")
+210.         result = self.subparse(end_tokens)
+211. 
+212.         # we reached the end of the template too early, the subparser
+213.         # does not check for this, so we do that now
+214.         if self.stream.current.type == "eof":
+215.             self.fail_eof(end_tokens)
+216. 
+217.         if drop_needle:
+218.             next(self.stream)
+219.         return result
+220. 
+221.     def parse_set(self) -> nodes.Assign | nodes.AssignBlock:
+222.         """Parse an assign statement."""
+223.         lineno = next(self.stream).lineno
+224.         target = self.parse_assign_target(with_namespace=True)
+225.         if self.stream.skip_if("assign"):
+226.             expr = self.parse_tuple()
+227.             return nodes.Assign(target, expr, lineno=lineno)
+228.         filter_node = self.parse_filter(None)
+229.         body = self.parse_statements(("name:endset",), drop_needle=True)
+230.         return nodes.AssignBlock(target, filter_node, body, lineno=lineno)
+231. 
+232.     def parse_for(self) -> nodes.For:
+233.         """Parse a for loop."""
+234.         lineno = self.stream.expect("name:for").lineno
+235.         target = self.parse_assign_target(extra_end_rules=("name:in",))
+236.         self.stream.expect("name:in")
+237.         iter = self.parse_tuple(
+238.             with_condexpr=False, extra_end_rules=("name:recursive",)
+239.         )
+240.         test = None
+241.         if self.stream.skip_if("name:if"):
+242.             test = self.parse_expression()
+243.         recursive = self.stream.skip_if("name:recursive")
+244.         body = self.parse_statements(("name:endfor", "name:else"))
+245.         if next(self.stream).value == "endfor":
+246.             else_ = []
+247.         else:
+248.             else_ = self.parse_statements(("name:endfor",), drop_needle=True)
+249.         return nodes.For(target, iter, body, else_, test, recursive, lineno=lineno)
+250. 
+251.     def parse_if(self) -> nodes.If:
+252.         """Parse an if construct."""
+253.         node = result = nodes.If(lineno=self.stream.expect("name:if").lineno)
+254.         while True:
+255.             node.test = self.parse_tuple(with_condexpr=False)
+256.             node.body = self.parse_statements(("name:elif", "name:else", "name:endif"))
+257.             node.elif_ = []
+258.             node.else_ = []
+259.             token = next(self.stream)
+260.             if token.test("name:elif"):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py (lines 260-520)
+
+<details>
+<summary>261 lines</summary>
+
+```
+260.             if token.test("name:elif"):
+261.                 node = nodes.If(lineno=self.stream.current.lineno)
+262.                 result.elif_.append(node)
+263.                 continue
+264.             elif token.test("name:else"):
+265.                 result.else_ = self.parse_statements(("name:endif",), drop_needle=True)
+266.             break
+267.         return result
+268. 
+269.     def parse_with(self) -> nodes.With:
+270.         node = nodes.With(lineno=next(self.stream).lineno)
+271.         targets: list[nodes.Expr] = []
+272.         values: list[nodes.Expr] = []
+273.         while self.stream.current.type != "block_end":
+274.             if targets:
+275.                 self.stream.expect("comma")
+276.             target = self.parse_assign_target()
+277.             target.set_ctx("param")
+278.             targets.append(target)
+279.             self.stream.expect("assign")
+280.             values.append(self.parse_expression())
+281.         node.targets = targets
+282.         node.values = values
+283.         node.body = self.parse_statements(("name:endwith",), drop_needle=True)
+284.         return node
+285. 
+286.     def parse_autoescape(self) -> nodes.Scope:
+287.         node = nodes.ScopedEvalContextModifier(lineno=next(self.stream).lineno)
+288.         node.options = [nodes.Keyword("autoescape", self.parse_expression())]
+289.         node.body = self.parse_statements(("name:endautoescape",), drop_needle=True)
+290.         return nodes.Scope([node])
+291. 
+292.     def parse_block(self) -> nodes.Block:
+293.         node = nodes.Block(lineno=next(self.stream).lineno)
+294.         node.name = self.stream.expect("name").value
+295.         node.scoped = self.stream.skip_if("name:scoped")
+296.         node.required = self.stream.skip_if("name:required")
+297. 
+298.         # common problem people encounter when switching from django
+299.         # to jinja.  we do not support hyphens in block names, so let's
+300.         # raise a nicer error message in that case.
+301.         if self.stream.current.type == "sub":
+302.             self.fail(
+303.                 "Block names in Jinja have to be valid Python identifiers and may not"
+304.                 " contain hyphens, use an underscore instead."
+305.             )
+306. 
+307.         node.body = self.parse_statements(("name:endblock",), drop_needle=True)
+308. 
+309.         # enforce that required blocks only contain whitespace or comments
+310.         # by asserting that the body, if not empty, is just TemplateData nodes
+311.         # with whitespace data
+312.         if node.required:
+313.             for body_node in node.body:
+314.                 if not isinstance(body_node, nodes.Output) or any(
+315.                     not isinstance(output_node, nodes.TemplateData)
+316.                     or not output_node.data.isspace()
+317.                     for output_node in body_node.nodes
+318.                 ):
+319.                     self.fail("Required blocks can only contain comments or whitespace")
+320. 
+321.         self.stream.skip_if("name:" + node.name)
+322.         return node
+323. 
+324.     def parse_extends(self) -> nodes.Extends:
+325.         node = nodes.Extends(lineno=next(self.stream).lineno)
+326.         node.template = self.parse_expression()
+327.         return node
+328. 
+329.     def parse_import_context(
+330.         self, node: _ImportInclude, default: bool
+331.     ) -> _ImportInclude:
+332.         if self.stream.current.test_any(
+333.             "name:with", "name:without"
+334.         ) and self.stream.look().test("name:context"):
+335.             node.with_context = next(self.stream).value == "with"
+336.             self.stream.skip()
+337.         else:
+338.             node.with_context = default
+339.         return node
+340. 
+341.     def parse_include(self) -> nodes.Include:
+342.         node = nodes.Include(lineno=next(self.stream).lineno)
+343.         node.template = self.parse_expression()
+344.         if self.stream.current.test("name:ignore") and self.stream.look().test(
+345.             "name:missing"
+346.         ):
+347.             node.ignore_missing = True
+348.             self.stream.skip(2)
+349.         else:
+350.             node.ignore_missing = False
+351.         return self.parse_import_context(node, True)
+352. 
+353.     def parse_import(self) -> nodes.Import:
+354.         node = nodes.Import(lineno=next(self.stream).lineno)
+355.         node.template = self.parse_expression()
+356.         self.stream.expect("name:as")
+357.         node.target = self.parse_assign_target(name_only=True).name
+358.         return self.parse_import_context(node, False)
+359. 
+360.     def parse_from(self) -> nodes.FromImport:
+361.         node = nodes.FromImport(lineno=next(self.stream).lineno)
+362.         node.template = self.parse_expression()
+363.         self.stream.expect("name:import")
+364.         node.names = []
+365. 
+366.         def parse_context() -> bool:
+367.             if self.stream.current.value in {
+368.                 "with",
+369.                 "without",
+370.             } and self.stream.look().test("name:context"):
+371.                 node.with_context = next(self.stream).value == "with"
+372.                 self.stream.skip()
+373.                 return True
+374.             return False
+375. 
+376.         while True:
+377.             if node.names:
+378.                 self.stream.expect("comma")
+379.             if self.stream.current.type == "name":
+380.                 if parse_context():
+381.                     break
+382.                 target = self.parse_assign_target(name_only=True)
+383.                 if target.name.startswith("_"):
+384.                     self.fail(
+385.                         "names starting with an underline can not be imported",
+386.                         target.lineno,
+387.                         exc=TemplateAssertionError,
+388.                     )
+389.                 if self.stream.skip_if("name:as"):
+390.                     alias = self.parse_assign_target(name_only=True)
+391.                     node.names.append((target.name, alias.name))
+392.                 else:
+393.                     node.names.append(target.name)
+394.                 if parse_context() or self.stream.current.type != "comma":
+395.                     break
+396.             else:
+397.                 self.stream.expect("name")
+398.         if not hasattr(node, "with_context"):
+399.             node.with_context = False
+400.         return node
+401. 
+402.     def parse_signature(self, node: _MacroCall) -> None:
+403.         args = node.args = []
+404.         defaults = node.defaults = []
+405.         self.stream.expect("lparen")
+406.         while self.stream.current.type != "rparen":
+407.             if args:
+408.                 self.stream.expect("comma")
+409.             arg = self.parse_assign_target(name_only=True)
+410.             arg.set_ctx("param")
+411.             if self.stream.skip_if("assign"):
+412.                 defaults.append(self.parse_expression())
+413.             elif defaults:
+414.                 self.fail("non-default argument follows default argument")
+415.             args.append(arg)
+416.         self.stream.expect("rparen")
+417. 
+418.     def parse_call_block(self) -> nodes.CallBlock:
+419.         node = nodes.CallBlock(lineno=next(self.stream).lineno)
+420.         if self.stream.current.type == "lparen":
+421.             self.parse_signature(node)
+422.         else:
+423.             node.args = []
+424.             node.defaults = []
+425. 
+426.         call_node = self.parse_expression()
+427.         if not isinstance(call_node, nodes.Call):
+428.             self.fail("expected call", node.lineno)
+429.         node.call = call_node
+430.         node.body = self.parse_statements(("name:endcall",), drop_needle=True)
+431.         return node
+432. 
+433.     def parse_filter_block(self) -> nodes.FilterBlock:
+434.         node = nodes.FilterBlock(lineno=next(self.stream).lineno)
+435.         node.filter = self.parse_filter(None, start_inline=True)  # type: ignore
+436.         node.body = self.parse_statements(("name:endfilter",), drop_needle=True)
+437.         return node
+438. 
+439.     def parse_macro(self) -> nodes.Macro:
+440.         node = nodes.Macro(lineno=next(self.stream).lineno)
+441.         node.name = self.parse_assign_target(name_only=True).name
+442.         self.parse_signature(node)
+443.         node.body = self.parse_statements(("name:endmacro",), drop_needle=True)
+444.         return node
+445. 
+446.     def parse_print(self) -> nodes.Output:
+447.         node = nodes.Output(lineno=next(self.stream).lineno)
+448.         node.nodes = []
+449.         while self.stream.current.type != "block_end":
+450.             if node.nodes:
+451.                 self.stream.expect("comma")
+452.             node.nodes.append(self.parse_expression())
+453.         return node
+454. 
+455.     @typing.overload
+456.     def parse_assign_target(
+457.         self, with_tuple: bool = ..., name_only: "te.Literal[True]" = ...
+458.     ) -> nodes.Name: ...
+459. 
+460.     @typing.overload
+461.     def parse_assign_target(
+462.         self,
+463.         with_tuple: bool = True,
+464.         name_only: bool = False,
+465.         extra_end_rules: tuple[str, ...] | None = None,
+466.         with_namespace: bool = False,
+467.     ) -> nodes.NSRef | nodes.Name | nodes.Tuple: ...
+468. 
+469.     def parse_assign_target(
+470.         self,
+471.         with_tuple: bool = True,
+472.         name_only: bool = False,
+473.         extra_end_rules: tuple[str, ...] | None = None,
+474.         with_namespace: bool = False,
+475.     ) -> nodes.NSRef | nodes.Name | nodes.Tuple:
+476.         """Parse an assignment target.  As Jinja allows assignments to
+477.         tuples, this function can parse all allowed assignment targets.  Per
+478.         default assignments to tuples are parsed, that can be disable however
+479.         by setting `with_tuple` to `False`.  If only assignments to names are
+480.         wanted `name_only` can be set to `True`.  The `extra_end_rules`
+481.         parameter is forwarded to the tuple parsing function.  If
+482.         `with_namespace` is enabled, a namespace assignment may be parsed.
+483.         """
+484.         target: nodes.Expr
+485. 
+486.         if name_only:
+487.             token = self.stream.expect("name")
+488.             target = nodes.Name(token.value, "store", lineno=token.lineno)
+489.         else:
+490.             if with_tuple:
+491.                 target = self.parse_tuple(
+492.                     simplified=True,
+493.                     extra_end_rules=extra_end_rules,
+494.                     with_namespace=with_namespace,
+495.                 )
+496.             else:
+497.                 target = self.parse_primary(with_namespace=with_namespace)
+498. 
+499.             target.set_ctx("store")
+500. 
+501.         if not target.can_assign():
+502.             self.fail(
+503.                 f"can't assign to {type(target).__name__.lower()!r}", target.lineno
+504.             )
+505. 
+506.         return target  # type: ignore
+507. 
+508.     def parse_expression(self, with_condexpr: bool = True) -> nodes.Expr:
+509.         """Parse an expression.  Per default all expressions are parsed, if
+510.         the optional `with_condexpr` parameter is set to `False` conditional
+511.         expressions are not parsed.
+512.         """
+513.         if with_condexpr:
+514.             return self.parse_condexpr()
+515.         return self.parse_or()
+516. 
+517.     def parse_condexpr(self) -> nodes.Expr:
+518.         lineno = self.stream.current.lineno
+519.         expr1 = self.parse_or()
+520.         expr3: nodes.Expr | None
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "keyword_pattern|name_re|operator_re|TOKEN_NAME|TOKEN_OPERATOR|keyword_re|operators|reverse_operators",
+  "path": "/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>25 lines</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:2:is used to do some preprocessing. It filters out invalid operators like
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:3:the bitshift operators we don't allow in templates. It separates
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:13:from ._identifier import keyword_pattern as keyword_re
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:14:from ._identifier import pattern as name_re
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:93:TOKEN_NAME = intern("name")
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:95:TOKEN_OPERATOR = intern("operator")
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:114:# bind operators to token types
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:115:operators = {
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:144:reverse_operators = {v: k for k, v in operators.items()}
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:145:assert len(operators) == len(reverse_operators), "operators dropped"
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:146:operator_re = re.compile(
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:147:    f"({'|'.join(re.escape(x) for x in sorted(operators, key=lambda x: -len(x)))})"
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:167:    if token_type in reverse_operators:
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:168:        return reverse_operators[token_type]
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:188:    if token.type == TOKEN_NAME:
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:199:        if type == TOKEN_NAME:
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:494:            # "keyword" token.  The keyword_re pattern uses word-boundary
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:497:            _Rule(keyword_re, "keyword", None),
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:498:            _Rule(name_re, TOKEN_NAME, None),
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:500:            _Rule(operator_re, TOKEN_OPERATOR, None),
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:648:            elif token == TOKEN_NAME:
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:671:            elif token == TOKEN_OPERATOR:
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:672:                token = operators[value_str]
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:722:                # like operators
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:798:                    if tokens == TOKEN_OPERATOR:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py (lines 460-740)
+
+<details>
+<summary>281 lines</summary>
+
+```
+460.     # Even though it looks like a no-op, creating instances fails
+461.     # without this.
+462.     def __new__(cls, *members, **kwargs):  # type: ignore
+463.         return super().__new__(cls, members)
+464. 
+465. 
+466. class _Rule(t.NamedTuple):
+467.     pattern: t.Pattern[str]
+468.     tokens: str | tuple[str, ...] | tuple[Failure]
+469.     command: str | None
+470. 
+471. 
+472. class Lexer:
+473.     """Class that implements a lexer for a given environment. Automatically
+474.     created by the environment class, usually you don't have to do that.
+475. 
+476.     Note that the lexer is not automatically bound to an environment.
+477.     Multiple environments can share the same lexer.
+478.     """
+479. 
+480.     def __init__(self, environment: "Environment") -> None:
+481.         # shortcuts
+482.         e = re.escape
+483. 
+484.         def c(x: str) -> t.Pattern[str]:
+485.             return re.compile(x, re.M | re.S)
+486. 
+487.         # lexing rules for tags
+488.         tag_rules: list[_Rule] = [
+489.             _Rule(whitespace_re, TOKEN_WHITESPACE, None),
+490.             _Rule(float_re, TOKEN_FLOAT, None),
+491.             _Rule(integer_re, TOKEN_INTEGER, None),
+492.             # Expression keywords (and, or, not, in, is) are pre-classified
+493.             # before the general name rule so the lexer can emit a dedicated
+494.             # "keyword" token.  The keyword_re pattern uses word-boundary
+495.             # assertions to avoid matching keyword prefixes inside longer
+496.             # identifiers (e.g. "android" should not match "and").
+497.             _Rule(keyword_re, "keyword", None),
+498.             _Rule(name_re, TOKEN_NAME, None),
+499.             _Rule(string_re, TOKEN_STRING, None),
+500.             _Rule(operator_re, TOKEN_OPERATOR, None),
+501.         ]
+502. 
+503.         # assemble the root lexing rule. because "|" is ungreedy
+504.         # we have to sort by length so that the lexer continues working
+505.         # as expected when we have parsing rules like <% for block and
+506.         # <%= for variables. (if someone wants asp like syntax)
+507.         # variables are just part of the rules if variable processing
+508.         # is required.
+509.         root_tag_rules = compile_rules(environment)
+510. 
+511.         block_start_re = e(environment.block_start_string)
+512.         block_end_re = e(environment.block_end_string)
+513.         comment_end_re = e(environment.comment_end_string)
+514.         variable_end_re = e(environment.variable_end_string)
+515. 
+516.         # block suffix if trimming is enabled
+517.         block_suffix_re = "\\n?" if environment.trim_blocks else ""
+518. 
+519.         self.lstrip_blocks = environment.lstrip_blocks
+520. 
+521.         self.newline_sequence = environment.newline_sequence
+522.         self.keep_trailing_newline = environment.keep_trailing_newline
+523. 
+524.         root_raw_re = (
+525.             rf"(?P<raw_begin>{block_start_re}(\-|\+|)\s*raw\s*"
+526.             rf"(?:\-{block_end_re}\s*|{block_end_re}))"
+527.         )
+528.         root_parts_re = "|".join(
+529.             [root_raw_re] + [rf"(?P<{n}>{r}(\-|\+|))" for n, r in root_tag_rules]
+530.         )
+531. 
+532.         # global lexing rules
+533.         self.rules: dict[str, list[_Rule]] = {
+534.             "root": [
+535.                 # directives
+536.                 _Rule(
+537.                     c(rf"(.*?)(?:{root_parts_re})"),
+538.                     OptionalLStrip(TOKEN_DATA, "#bygroup"),  # type: ignore
+539.                     "#bygroup",
+540.                 ),
+541.                 # data
+542.                 _Rule(c(".+"), TOKEN_DATA, None),
+543.             ],
+544.             # comments
+545.             TOKEN_COMMENT_BEGIN: [
+546.                 _Rule(
+547.                     c(
+548.                         rf"(.*?)((?:\+{comment_end_re}|\-{comment_end_re}\s*"
+549.                         rf"|{comment_end_re}{block_suffix_re}))"
+550.                     ),
+551.                     (TOKEN_COMMENT, TOKEN_COMMENT_END),
+552.                     "#pop",
+553.                 ),
+554.                 _Rule(c(r"(.)"), (Failure("Missing end of comment tag"),), None),
+555.             ],
+556.             # blocks
+557.             TOKEN_BLOCK_BEGIN: [
+558.                 _Rule(
+559.                     c(
+560.                         rf"(?:\+{block_end_re}|\-{block_end_re}\s*"
+561.                         rf"|{block_end_re}{block_suffix_re})"
+562.                     ),
+563.                     TOKEN_BLOCK_END,
+564.                     "#pop",
+565.                 ),
+566.             ]
+567.             + tag_rules,
+568.             # variables
+569.             TOKEN_VARIABLE_BEGIN: [
+570.                 _Rule(
+571.                     c(rf"\-{variable_end_re}\s*|{variable_end_re}"),
+572.                     TOKEN_VARIABLE_END,
+573.                     "#pop",
+574.                 )
+575.             ]
+576.             + tag_rules,
+577.             # raw block
+578.             TOKEN_RAW_BEGIN: [
+579.                 _Rule(
+580.                     c(
+581.                         rf"(.*?)((?:{block_start_re}(\-|\+|))\s*endraw\s*"
+582.                         rf"(?:\+{block_end_re}|\-{block_end_re}\s*"
+583.                         rf"|{block_end_re}{block_suffix_re}))"
+584.                     ),
+585.                     OptionalLStrip(TOKEN_DATA, TOKEN_RAW_END),  # type: ignore
+586.                     "#pop",
+587.                 ),
+588.                 _Rule(c(r"(.)"), (Failure("Missing end of raw directive"),), None),
+589.             ],
+590.             # line statements
+591.             TOKEN_LINESTATEMENT_BEGIN: [
+592.                 _Rule(c(r"\s*(\n|$)"), TOKEN_LINESTATEMENT_END, "#pop")
+593.             ]
+594.             + tag_rules,
+595.             # line comments
+596.             TOKEN_LINECOMMENT_BEGIN: [
+597.                 _Rule(
+598.                     c(r"(.*?)()(?=\n|$)"),
+599.                     (TOKEN_LINECOMMENT, TOKEN_LINECOMMENT_END),
+600.                     "#pop",
+601.                 )
+602.             ],
+603.         }
+604. 
+605.     def _normalize_newlines(self, value: str) -> str:
+606.         """Replace all newlines with the configured sequence in strings
+607.         and template data.
+608.         """
+609.         return newline_re.sub(self.newline_sequence, value)
+610. 
+611.     def tokenize(
+612.         self,
+613.         source: str,
+614.         name: str | None = None,
+615.         filename: str | None = None,
+616.         state: str | None = None,
+617.     ) -> TokenStream:
+618.         """Calls tokeniter + tokenize and wraps it in a token stream."""
+619.         stream = self.tokeniter(source, name, filename, state)
+620.         return TokenStream(self.wrap(stream, name, filename), name, filename)
+621. 
+622.     def wrap(
+623.         self,
+624.         stream: t.Iterable[tuple[int, str, str]],
+625.         name: str | None = None,
+626.         filename: str | None = None,
+627.     ) -> t.Iterator[Token]:
+628.         """This is called with the stream as returned by `tokenize` and wraps
+629.         every token in a :class:`Token` and converts the value.
+630.         """
+631.         for lineno, token, value_str in stream:
+632.             if token in ignored_tokens:
+633.                 continue
+634. 
+635.             value: t.Any = value_str
+636. 
+637.             if token == TOKEN_LINESTATEMENT_BEGIN:
+638.                 token = TOKEN_BLOCK_BEGIN
+639.             elif token == TOKEN_LINESTATEMENT_END:
+640.                 token = TOKEN_BLOCK_END
+641.             # we are not interested in those tokens in the parser
+642.             elif token in (TOKEN_RAW_BEGIN, TOKEN_RAW_END):
+643.                 continue
+644.             elif token == TOKEN_DATA:
+645.                 value = self._normalize_newlines(value_str)
+646.             elif token == "keyword":
+647.                 token = value_str
+648.             elif token == TOKEN_NAME:
+649.                 value = value_str
+650. 
+651.                 if not value.isidentifier():
+652.                     raise TemplateSyntaxError(
+653.                         "Invalid character in identifier", lineno, name, filename
+654.                     )
+655.             elif token == TOKEN_STRING:
+656.                 # try to unescape string
+657.                 try:
+658.                     value = (
+659.                         self._normalize_newlines(value_str[1:-1])
+660.                         .encode("ascii", "backslashreplace")
+661.                         .decode("unicode-escape")
+662.                     )
+663.                 except Exception as e:
+664.                     msg = str(e).split(":")[-1].strip()
+665.                     raise TemplateSyntaxError(msg, lineno, name, filename) from e
+666.             elif token == TOKEN_INTEGER:
+667.                 value = int(value_str.replace("_", ""), 0)
+668.             elif token == TOKEN_FLOAT:
+669.                 # remove all "_" first to support more Python versions
+670.                 value = literal_eval(value_str.replace("_", ""))
+671.             elif token == TOKEN_OPERATOR:
+672.                 token = operators[value_str]
+673. 
+674.             yield Token(lineno, token, value)
+675. 
+676.     def tokeniter(
+677.         self,
+678.         source: str,
+679.         name: str | None,
+680.         filename: str | None = None,
+681.         state: str | None = None,
+682.     ) -> t.Iterator[tuple[int, str, str]]:
+683.         """This method tokenizes the text and returns the tokens in a
+684.         generator. Use this method if you just want to tokenize a template.
+685. 
+686.         .. versionchanged:: 3.0
+687.             Only ``\\n``, ``\\r\\n`` and ``\\r`` are treated as line
+688.             breaks.
+689.         """
+690.         lines = newline_re.split(source)[::2]
+691. 
+692.         if not self.keep_trailing_newline and lines[-1] == "":
+693.             del lines[-1]
+694. 
+695.         source = "\n".join(lines)
+696.         pos = 0
+697.         lineno = 1
+698.         stack = ["root"]
+699. 
+700.         if state is not None and state != "root":
+701.             assert state in ("variable", "block"), "invalid state"
+702.             stack.append(state + "_begin")
+703. 
+704.         statetokens = self.rules[stack[-1]]
+705.         source_length = len(source)
+706.         balancing_stack: list[str] = []
+707.         newlines_stripped = 0
+708.         line_starting = True
+709. 
+710.         while True:
+711.             # tokenizer loop
+712.             for regex, tokens, new_state in statetokens:
+713.                 m = regex.match(source, pos)
+714. 
+715.                 # if no match we try again with the next rule
+716.                 if m is None:
+717.                     continue
+718. 
+719.                 # we only match blocks and variables if braces / parentheses
+720.                 # are balanced. continue parsing with the lower rule which
+721.                 # is the operator rule. do this only if the end tags look
+722.                 # like operators
+723.                 if balancing_stack and tokens in (
+724.                     TOKEN_VARIABLE_END,
+725.                     TOKEN_BLOCK_END,
+726.                     TOKEN_LINESTATEMENT_END,
+727.                 ):
+728.                     continue
+729. 
+730.                 # tuples support more options
+731.                 if isinstance(tokens, tuple):
+732.                     groups: t.Sequence[str] = m.groups()
+733. 
+734.                     if isinstance(tokens, OptionalLStrip):
+735.                         # Rule supports lstrip. Match will look like
+736.                         # text, block type, whitespace control, type, control, ...
+737.                         text = groups[0]
+738.                         # Skipping the text and first type, every other group is the
+739.                         # whitespace control for each type. One of the groups will be
+740.                         # -, +, or empty string instead of None.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/_identifier.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/_identifier.py (lines 1-220)
+
+<details>
+<summary>24 lines</summary>
+
+```
+1. # generated by scripts/generate_identifier_pattern.py
+2. # Python 3.10
+3. import re
+4. 
+5. # Full identifier continue pattern: matches one or more characters
+6. # that are valid in a Python identifier (including start characters).
+7. pattern = re.compile(
+8.     r"[\w·̀-ͯ·҃-֑҇-ׇֽֿׁׂׅׄؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۤۧۨ-ܑۭܰ-݊ަ-ް߫-߽߳ࠖ-࠙ࠛ-ࠣࠥ-ࠧࠩ-࡙࠭-࡛࣓-ࣣ࣡-ःऺ-़ा-ॏ॑-ॗॢॣঁ-ঃ়া-ৄেৈো-্ৗৢৣ৾ਁ-ਃ਼ਾ-ੂੇੈੋ-੍ੑੰੱੵઁ-ઃ઼ા-ૅે-ૉો-્ૢૣૺ-૿ଁ-ଃ଼ା-ୄେୈୋ-୍୕-ୗୢୣஂா-ூெ-ைொ-்ௗఀ-ఄా-ౄె-ైొ-్ౕౖౢౣಁ-ಃ಼ಾ-ೄೆ-ೈೊ-್ೕೖೢೣഀ-ഃ഻഼ാ-ൄെ-ൈൊ-്ൗൢൣඁ-ඃ්ා-ුූෘ-ෟෲෳัิ-ฺ็-๎ັິ-ຼ່-ໍ༹༘༙༵༷༾༿ཱ-྄྆྇ྍ-ྗྙ-ྼ࿆ါ-ှၖ-ၙၞ-ၠၢ-ၤၧ-ၭၱ-ၴႂ-ႍႏႚ-ႝ፝-፟ᜒ-᜔ᜲ-᜴ᝒᝓᝲᝳ឴-៓៝᠋-᠍ᢅᢆᢩᤠ-ᤫᤰ-᤻ᨗ-ᨛᩕ-ᩞ᩠-᩿᩼᪰-᪽ᪿᫀᬀ-ᬄ᬴-᭄᭫-᭳ᮀ-ᮂᮡ-ᮭ᯦-᯳ᰤ-᰷᳐-᳔᳒-᳨᳭᳴᳷-᳹᷀-᷹᷻-᷿‿⁀⁔⃐-⃥⃜⃡-⃰℘℮⳯-⵿⳱ⷠ-〪ⷿ-゙゚〯꙯ꙴ-꙽ꚞꚟ꛰꛱ꠂ꠆ꠋꠣ-ꠧ꠬ꢀꢁꢴ-ꣅ꣠-꣱ꣿꤦ-꤭ꥇ-꥓ꦀ-ꦃ꦳-꧀ꧥꨩ-ꨶꩃꩌꩍꩻ-ꩽꪰꪲ-ꪴꪷꪸꪾ꪿꫁ꫫ-ꫯꫵ꫶ꯣ-ꯪ꯬꯭ﬞ︀-️︠-︯︳︴﹍-﹏＿𐇽𐋠𐍶-𐍺𐨁-𐨃𐨅𐨆𐨌-𐨏𐨸-𐨿𐨺𐫦𐫥𐴤-𐽆𐴧𐺫𐺬-𐽐𑀀-𑀂𑀸-𑁆𑁿-𑂂𑂰-𑂺𑄀-𑄂𑄧-𑄴𑅅𑅆𑅳𑆀-𑆂𑆳-𑇀𑇉-𑇌𑇎𑇏𑈬-𑈷𑈾𑋟-𑋪𑌀-𑌃𑌻𑌼𑌾-𑍄𑍇𑍈𑍋-𑍍𑍗𑍢𑍣𑍦-𑍬𑍰-𑍴𑐵-𑑆𑑞𑒰-𑓃𑖯-𑖵𑖸-𑗀𑗜𑗝𑘰-𑙀𑚫-𑚷𑜝-𑜫𑠬-𑠺𑤰-𑤵𑤷𑤸𑤻-𑤾𑥀𑥂𑥃𑧑-𑧗𑧚-𑧠𑧤𑨁-𑨊𑨳-𑨹𑨻-𑨾𑩇𑩑-𑩛𑪊-𑪙𑰯-𑰶𑰸-𑰿𑲒-𑲧𑲩-𑲶𑴱-𑴶𑴺𑴼𑴽𑴿-𑵅𑵇𑶊-𑶎𑶐𑶑𑶓-𑶗𑻳-𑻶𖫰-𖫴𖬰-𖬶𖽏𖽑-𖾇𖾏-𖾒𖿤𖿰𖿱𛲝𛲞𝅥-𝅩𝅭-𝅲𝅻-𝆂𝆅-𝆋𝆪-𝆭𝉂-𝉄𝨀-𝨶𝨻-𝩬𝩵𝪄𝪛-𝪟𝪡-𝪯𞀀-𞀆𞀈-𞀘𞀛-𞀡𞀣𞀤𞀦-𞀪𞄰-𞄶𞋬-𞣐𞋯-𞣖𞥄-𞥊󠄀-󠇯]+"  # noqa: B950
+9. )
+10. 
+11. # Identifier start pattern: matches a single character that is
+12. # valid at the beginning of a Python identifier.
+13. pattern_start = re.compile(
+14.     r"[\w·\u2118\u212e\ua69c\ua69d]"  # noqa: B950
+15. )
+16. 
+17. # Expression keyword pattern: matches Jinja2 expression-level
+18. # keywords (``and``, ``or``, ``not``, ``in``, ``is``) as whole words.
+19. EXPRESSION_KEYWORDS = frozenset(['and', 'in', 'is', 'not', 'or'])
+20. 
+21. keyword_pattern = re.compile(
+22.     r"\b(?:not|and|or|in|is)\b"
+23. )
+24.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "skip_if\\(\"name:(and|or|not|in|is)\"|test\\(\"name:(and|or|not|in|is)\"|expect\\(\"name:(and|or|not|in|is)\"",
+  "path": "/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:236:        self.stream.expect("name:in")
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:535:        while self.stream.skip_if("name:or"):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:544:        while self.stream.skip_if("name:and"):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:551:        if self.stream.current.test("name:not"):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:565:            elif self.stream.skip_if("name:in"):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:567:            elif self.stream.current.test("name:not") and self.stream.look().test(
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:954:        if self.stream.current.test("name:not"):
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py:976:            if self.stream.current.test("name:is"):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py (lines 520-760)
+
+<details>
+<summary>241 lines</summary>
+
+```
+520.         expr3: nodes.Expr | None
+521. 
+522.         while self.stream.skip_if("name:if"):
+523.             expr2 = self.parse_or()
+524.             if self.stream.skip_if("name:else"):
+525.                 expr3 = self.parse_condexpr()
+526.             else:
+527.                 expr3 = None
+528.             expr1 = nodes.CondExpr(expr2, expr1, expr3, lineno=lineno)
+529.             lineno = self.stream.current.lineno
+530.         return expr1
+531. 
+532.     def parse_or(self) -> nodes.Expr:
+533.         lineno = self.stream.current.lineno
+534.         left = self.parse_and()
+535.         while self.stream.skip_if("name:or"):
+536.             right = self.parse_and()
+537.             left = nodes.Or(left, right, lineno=lineno)
+538.             lineno = self.stream.current.lineno
+539.         return left
+540. 
+541.     def parse_and(self) -> nodes.Expr:
+542.         lineno = self.stream.current.lineno
+543.         left = self.parse_not()
+544.         while self.stream.skip_if("name:and"):
+545.             right = self.parse_not()
+546.             left = nodes.And(left, right, lineno=lineno)
+547.             lineno = self.stream.current.lineno
+548.         return left
+549. 
+550.     def parse_not(self) -> nodes.Expr:
+551.         if self.stream.current.test("name:not"):
+552.             lineno = next(self.stream).lineno
+553.             return nodes.Not(self.parse_not(), lineno=lineno)
+554.         return self.parse_compare()
+555. 
+556.     def parse_compare(self) -> nodes.Expr:
+557.         lineno = self.stream.current.lineno
+558.         expr = self.parse_math1()
+559.         ops = []
+560.         while True:
+561.             token_type = self.stream.current.type
+562.             if token_type in _compare_operators:
+563.                 next(self.stream)
+564.                 ops.append(nodes.Operand(token_type, self.parse_math1()))
+565.             elif self.stream.skip_if("name:in"):
+566.                 ops.append(nodes.Operand("in", self.parse_math1()))
+567.             elif self.stream.current.test("name:not") and self.stream.look().test(
+568.                 "name:in"
+569.             ):
+570.                 self.stream.skip(2)
+571.                 ops.append(nodes.Operand("notin", self.parse_math1()))
+572.             else:
+573.                 break
+574.             lineno = self.stream.current.lineno
+575.         if not ops:
+576.             return expr
+577.         return nodes.Compare(expr, ops, lineno=lineno)
+578. 
+579.     def parse_math1(self) -> nodes.Expr:
+580.         lineno = self.stream.current.lineno
+581.         left = self.parse_concat()
+582.         while self.stream.current.type in ("add", "sub"):
+583.             cls = _math_nodes[self.stream.current.type]
+584.             next(self.stream)
+585.             right = self.parse_concat()
+586.             left = cls(left, right, lineno=lineno)
+587.             lineno = self.stream.current.lineno
+588.         return left
+589. 
+590.     def parse_concat(self) -> nodes.Expr:
+591.         lineno = self.stream.current.lineno
+592.         args = [self.parse_math2()]
+593.         while self.stream.current.type == "tilde":
+594.             next(self.stream)
+595.             args.append(self.parse_math2())
+596.         if len(args) == 1:
+597.             return args[0]
+598.         return nodes.Concat(args, lineno=lineno)
+599. 
+600.     def parse_math2(self) -> nodes.Expr:
+601.         lineno = self.stream.current.lineno
+602.         left = self.parse_pow()
+603.         while self.stream.current.type in ("mul", "div", "floordiv", "mod"):
+604.             cls = _math_nodes[self.stream.current.type]
+605.             next(self.stream)
+606.             right = self.parse_pow()
+607.             left = cls(left, right, lineno=lineno)
+608.             lineno = self.stream.current.lineno
+609.         return left
+610. 
+611.     def parse_pow(self) -> nodes.Expr:
+612.         lineno = self.stream.current.lineno
+613.         left = self.parse_unary()
+614.         while self.stream.current.type == "pow":
+615.             next(self.stream)
+616.             right = self.parse_unary()
+617.             left = nodes.Pow(left, right, lineno=lineno)
+618.             lineno = self.stream.current.lineno
+619.         return left
+620. 
+621.     def parse_unary(self, with_filter: bool = True) -> nodes.Expr:
+622.         token_type = self.stream.current.type
+623.         lineno = self.stream.current.lineno
+624.         node: nodes.Expr
+625. 
+626.         if token_type == "sub":
+627.             next(self.stream)
+628.             node = nodes.Neg(self.parse_unary(False), lineno=lineno)
+629.         elif token_type == "add":
+630.             next(self.stream)
+631.             node = nodes.Pos(self.parse_unary(False), lineno=lineno)
+632.         else:
+633.             node = self.parse_primary()
+634.         node = self.parse_postfix(node)
+635.         if with_filter:
+636.             node = self.parse_filter_expr(node)
+637.         return node
+638. 
+639.     def parse_primary(self, with_namespace: bool = False) -> nodes.Expr:
+640.         """Parse a name or literal value. If ``with_namespace`` is enabled, also
+641.         parse namespace attr refs, for use in assignments."""
+642.         token = self.stream.current
+643.         node: nodes.Expr
+644.         if token.type == "name":
+645.             next(self.stream)
+646.             if token.value in ("true", "false", "True", "False"):
+647.                 node = nodes.Const(token.value in ("true", "True"), lineno=token.lineno)
+648.             elif token.value in ("none", "None"):
+649.                 node = nodes.Const(None, lineno=token.lineno)
+650.             elif with_namespace and self.stream.current.type == "dot":
+651.                 # If namespace attributes are allowed at this point, and the next
+652.                 # token is a dot, produce a namespace reference.
+653.                 next(self.stream)
+654.                 attr = self.stream.expect("name")
+655.                 node = nodes.NSRef(token.value, attr.value, lineno=token.lineno)
+656.             else:
+657.                 node = nodes.Name(token.value, "load", lineno=token.lineno)
+658.         elif token.type == "string":
+659.             next(self.stream)
+660.             buf = [token.value]
+661.             lineno = token.lineno
+662.             while self.stream.current.type == "string":
+663.                 buf.append(self.stream.current.value)
+664.                 next(self.stream)
+665.             node = nodes.Const("".join(buf), lineno=lineno)
+666.         elif token.type in ("integer", "float"):
+667.             next(self.stream)
+668.             node = nodes.Const(token.value, lineno=token.lineno)
+669.         elif token.type == "lparen":
+670.             next(self.stream)
+671.             node = self.parse_tuple(explicit_parentheses=True)
+672.             self.stream.expect("rparen")
+673.         elif token.type == "lbracket":
+674.             node = self.parse_list()
+675.         elif token.type == "lbrace":
+676.             node = self.parse_dict()
+677.         else:
+678.             self.fail(f"unexpected {describe_token(token)!r}", token.lineno)
+679.         return node
+680. 
+681.     def parse_tuple(
+682.         self,
+683.         simplified: bool = False,
+684.         with_condexpr: bool = True,
+685.         extra_end_rules: tuple[str, ...] | None = None,
+686.         explicit_parentheses: bool = False,
+687.         with_namespace: bool = False,
+688.     ) -> nodes.Tuple | nodes.Expr:
+689.         """Works like `parse_expression` but if multiple expressions are
+690.         delimited by a comma a :class:`~jinja2.nodes.Tuple` node is created.
+691.         This method could also return a regular expression instead of a tuple
+692.         if no commas where found.
+693. 
+694.         The default parsing mode is a full tuple.  If `simplified` is `True`
+695.         only names and literals are parsed; ``with_namespace`` allows namespace
+696.         attr refs as well. The `no_condexpr` parameter is forwarded to
+697.         :meth:`parse_expression`.
+698. 
+699.         Because tuples do not require delimiters and may end in a bogus comma
+700.         an extra hint is needed that marks the end of a tuple.  For example
+701.         for loops support tuples between `for` and `in`.  In that case the
+702.         `extra_end_rules` is set to ``['name:in']``.
+703. 
+704.         `explicit_parentheses` is true if the parsing was triggered by an
+705.         expression in parentheses.  This is used to figure out if an empty
+706.         tuple is a valid expression or not.
+707.         """
+708.         lineno = self.stream.current.lineno
+709.         if simplified:
+710. 
+711.             def parse() -> nodes.Expr:
+712.                 return self.parse_primary(with_namespace=with_namespace)
+713. 
+714.         else:
+715. 
+716.             def parse() -> nodes.Expr:
+717.                 return self.parse_expression(with_condexpr=with_condexpr)
+718. 
+719.         args: list[nodes.Expr] = []
+720.         is_tuple = False
+721. 
+722.         while True:
+723.             if args:
+724.                 self.stream.expect("comma")
+725.             if self.is_tuple_end(extra_end_rules):
+726.                 break
+727.             args.append(parse())
+728.             if self.stream.current.type == "comma":
+729.                 is_tuple = True
+730.             else:
+731.                 break
+732.             lineno = self.stream.current.lineno
+733. 
+734.         if not is_tuple:
+735.             if args:
+736.                 return args[0]
+737. 
+738.             # if we don't have explicit parentheses, an empty tuple is
+739.             # not a valid expression.  This would mean nothing (literally
+740.             # nothing) in the spot of an expression would be an empty
+741.             # tuple.
+742.             if not explicit_parentheses:
+743.                 self.fail(
+744.                     "Expected an expression,"
+745.                     f" got {describe_token(self.stream.current)!r}"
+746.                 )
+747. 
+748.         return nodes.Tuple(args, "load", lineno=lineno)
+749. 
+750.     def parse_list(self) -> nodes.List:
+751.         token = self.stream.expect("lbracket")
+752.         items: list[nodes.Expr] = []
+753.         while self.stream.current.type != "rbracket":
+754.             if items:
+755.                 self.stream.expect("comma")
+756.             if self.stream.current.type == "rbracket":
+757.                 break
+758.             items.append(self.parse_expression())
+759.         self.stream.expect("rbracket")
+760.         return nodes.List(items, lineno=token.lineno)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py.**
+
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/parser.py (lines 920-1010)
+
+<details>
+<summary>91 lines</summary>
+
+```
+920.         return args, kwargs, dyn_args, dyn_kwargs
+921. 
+922.     def parse_call(self, node: nodes.Expr) -> nodes.Call:
+923.         # The lparen will be expected in parse_call_args, but the lineno
+924.         # needs to be recorded before the stream is advanced.
+925.         token = self.stream.current
+926.         args, kwargs, dyn_args, dyn_kwargs = self.parse_call_args()
+927.         return nodes.Call(node, args, kwargs, dyn_args, dyn_kwargs, lineno=token.lineno)
+928. 
+929.     def parse_filter(
+930.         self, node: nodes.Expr | None, start_inline: bool = False
+931.     ) -> nodes.Expr | None:
+932.         while self.stream.current.type == "pipe" or start_inline:
+933.             if not start_inline:
+934.                 next(self.stream)
+935.             token = self.stream.expect("name")
+936.             name = token.value
+937.             while self.stream.current.type == "dot":
+938.                 next(self.stream)
+939.                 name += "." + self.stream.expect("name").value
+940.             if self.stream.current.type == "lparen":
+941.                 args, kwargs, dyn_args, dyn_kwargs = self.parse_call_args()
+942.             else:
+943.                 args = []
+944.                 kwargs = []
+945.                 dyn_args = dyn_kwargs = None
+946.             node = nodes.Filter(
+947.                 node, name, args, kwargs, dyn_args, dyn_kwargs, lineno=token.lineno
+948.             )
+949.             start_inline = False
+950.         return node
+951. 
+952.     def parse_test(self, node: nodes.Expr) -> nodes.Expr:
+953.         token = next(self.stream)
+954.         if self.stream.current.test("name:not"):
+955.             next(self.stream)
+956.             negated = True
+957.         else:
+958.             negated = False
+959.         name = self.stream.expect("name").value
+960.         while self.stream.current.type == "dot":
+961.             next(self.stream)
+962.             name += "." + self.stream.expect("name").value
+963.         dyn_args = dyn_kwargs = None
+964.         kwargs: list[nodes.Keyword] = []
+965.         if self.stream.current.type == "lparen":
+966.             args, kwargs, dyn_args, dyn_kwargs = self.parse_call_args()
+967.         elif self.stream.current.type in {
+968.             "name",
+969.             "string",
+970.             "integer",
+971.             "float",
+972.             "lparen",
+973.             "lbracket",
+974.             "lbrace",
+975.         } and not self.stream.current.test_any("name:else", "name:or", "name:and"):
+976.             if self.stream.current.test("name:is"):
+977.                 self.fail("You cannot chain multiple tests with is")
+978.             arg_node = self.parse_primary()
+979.             arg_node = self.parse_postfix(arg_node)
+980.             args = [arg_node]
+981.         else:
+982.             args = []
+983.         node = nodes.Test(
+984.             node, name, args, kwargs, dyn_args, dyn_kwargs, lineno=token.lineno
+985.         )
+986.         if negated:
+987.             node = nodes.Not(node, lineno=token.lineno)
+988.         return node
+989. 
+990.     def subparse(self, end_tokens: tuple[str, ...] | None = None) -> list[nodes.Node]:
+991.         body: list[nodes.Node] = []
+992.         data_buffer: list[nodes.Node] = []
+993.         add_data = data_buffer.append
+994. 
+995.         if end_tokens is not None:
+996.             self._end_token_stack.append(end_tokens)
+997. 
+998.         def flush_data() -> None:
+999.             if data_buffer:
+1000.                 lineno = data_buffer[0].lineno
+1001.                 body.append(nodes.Output(data_buffer[:], lineno=lineno))
+1002.                 del data_buffer[:]
+1003. 
+1004.         try:
+1005.             while self.stream:
+1006.                 token = self.stream.current
+1007.                 if token.type == "data":
+1008.                     if token.value:
+1009.                         add_data(nodes.TemplateData(token.value, lineno=token.lineno))
+1010.                     next(self.stream)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "EXPRESSION_KEYWORDS|keyword_pattern|keyword_re",
+  "path": "/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:13:from ._identifier import keyword_pattern as keyword_re
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:494:            # "keyword" token.  The keyword_re pattern uses word-boundary
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py:497:            _Rule(keyword_re, "keyword", None),
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/_identifier.py:19:EXPRESSION_KEYWORDS = frozenset(['and', 'in', 'is', 'not', 'or'])
+/tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/_identifier.py:21:keyword_pattern = re.compile(
+```
+
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### 💬 Copilot
+
+I found the regression point in the lexer: it now emits raw `in` / `and` / `is` token types, but the parser contract still expects `name:\<keyword\>`. I’m running the required test slice once before editing, then I’ll patch that contract mismatch as narrowly as possible.
+
+---
+
+<sub>⏱️ 1m 52s</sub>
+
+### ✅ `bash`
+
+**Run required baseline pytest selection in container**
+
+$ cd /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo && docker run --rm -v "$PWD:/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables tests/test_api.py::TestStreaming::test_basic_streaming tests/test_api.py::TestStreaming::test_buffered_streaming tests/test_api.py::TestUndefined::test_chainable_undefined tests/test_api.py::TestUndefined::test_debug_undefined tests/test_api.py::TestUndefined::test_default_undefined tests/test_api.py::TestUndefined::test_logging_undefined tests/test_api.py::TestUndefined::test_strict_undefined tests/test_async.py::TestAsyncForLoop::test_awaitable_property_slicing tests/test_async.py::TestAsyncForLoop::test_call_in_loop tests/test_async.py::TestAsyncForLoop::test_changed tests/test_async.py::TestAsyncForLoop::test_context_vars[\<lambda\>0] tests/test_async.py::TestAsyncForLoop::test_context_vars[\<lambda\>1] tests/test_async.py::TestAsyncForLoop::test_context_vars[auto_aiter] tests/test_async.py::TestAsyncForLoop::test_context_vars[iter] tests/test_async.py::TestAsyncForLoop::test_context_vars[reversed] tests/test_async.py::TestAsyncForLoop::test_cycling tests/test_async.py::TestAsyncForLoop::test_else tests/test_async.py::TestAsyncForLoop::test_empty_blocks tests/test_async.py::TestAsyncForLoop::test_lookaround tests/test_async.py::TestAsyncForLoop::test_loop_errors[asyncio] tests/test_async.py::TestAsyncForLoop::test_loop_errors[trio] tests/test_async.py::TestAsyncForLoop::test_loop_filter tests/test_async.py::TestAsyncForLoop::test_looploop tests/test_async.py::TestAsyncForLoop::test_noniter tests/test_async.py::TestAsyncForLoop::test_nonrecursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_recursive tests/test_async.py::TestAsyncForLoop::test_recursive_depth tests/test_async.py::TestAsyncForLoop::test_recursive_depth0 tests/test_async.py::TestAsyncForLoop::test_recursive_empty_loop_iter tests/test_async.py::TestAsyncForLoop::test_recursive_lookaround tests/test_async.py::TestAsyncForLoop::test_recursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_reversed_bug tests/test_async.py::TestAsyncForLoop::test_scope tests/test_async.py::TestAsyncForLoop::test_scoped_loop_var tests/test_async.py::TestAsyncForLoop::test_scoped_special_var tests/test_async.py::TestAsyncForLoop::test_scoping_bug tests/test_async.py::TestAsyncForLoop::test_simple tests/test_async.py::TestAsyncForLoop::test_unpacking tests/test_async.py::TestAsyncForLoop::test_varlen tests/test_async.py::TestAsyncImports::test_exports[asyncio] tests/test_async.py::TestAsyncImports::test_exports[trio] tests/test_async.py::TestAsyncIncludes::test_context_include_with_overrides tests/test_async.py::test_async_generate tests/test_async.py::test_async_iteration_in_templates tests/test_async.py::test_async_iteration_in_templates_extended tests/test_async.py::test_basic_async[asyncio] tests/test_async.py::test_basic_async[trio] tests/test_async.py::test_basic_generate_async[asyncio] tests/test_async.py::test_basic_generate_async[trio] tests/test_async.py::test_chainable_undefined_aiter[asyncio] tests/test_async.py::test_chainable_undefined_aiter[trio] tests/test_async_filters.py::test_groupby[\<lambda\>0] tests/test_async_filters.py::test_groupby[\<lambda\>1] 'tests/test_async_filters.py::test_groupby_case[False-a: 1, 3
+b: 2
+]' 'tests/test_async_filters.py::test_groupby_case[True-A: 3
+a: 1
+b: 2
+]' tests/test_async_filters.py::test_groupby_multidot[\<lambda\>0] tests/test_async_filters.py::test_groupby_multidot[\<lambda\>1] tests/test_async_filters.py::test_groupby_tuple_index[\<lambda\>0] tests/test_async_filters.py::test_groupby_tuple_index[\<lambda\>1] tests/test_compile.py::test_loop_set_vars_unpacking_deterministic tests/test_core_tags.py::TestForLoop::test_call_in_loop tests/test_core_tags.py::TestForLoop::test_changed tests/test_core_tags.py::TestForLoop::test_context_vars tests/test_core_tags.py::TestForLoop::test_cycling tests/test_core_tags.py::TestForLoop::test_else tests/test_core_tags.py::TestForLoop::test_else_scoping_item tests/test_core_tags.py::TestForLoop::test_empty_blocks tests/test_core_tags.py::TestForLoop::test_intended_scoping_with_set tests/test_core_tags.py::TestForLoop::test_lookaround tests/test_core_tags.py::TestForLoop::test_loop_errors tests/test_core_tags.py::TestForLoop::test_loop_filter tests/test_core_tags.py::TestForLoop::test_looploop tests/test_core_tags.py::TestForLoop::test_noniter tests/test_core_tags.py::TestForLoop::test_recursive tests/test_core_tags.py::TestForLoop::test_recursive_depth tests/test_core_tags.py::TestForLoop::test_recursive_depth0 tests/test_core_tags.py::TestForLoop::test_recursive_empty_loop_iter tests/test_core_tags.py::TestForLoop::test_recursive_lookaround tests/test_core_tags.py::TestForLoop::test_reversed_bug tests/test_core_tags.py::TestForLoop::test_scope tests/test_core_tags.py::TestForLoop::test_scoped_loop_var tests/test_core_tags.py::TestForLoop::test_scoped_special_var tests/test_core_tags.py::TestForLoop::test_scoping_bug tests/test_core_tags.py::TestForLoop::test_simple tests/test_core_tags.py::TestForLoop::test_unpacking tests/test_core_tags.py::TestForLoop::test_varlen tests/test_core_tags.py::TestMacros::test_caller_undefined tests/test_core_tags.py::TestSet::test_namespace_loop tests/test_debug.py::TestDebug::test_syntax_error tests/test_ext.py::TestAutoEscape::test_overlay_scopes tests/test_ext.py::TestExtensions::test_contextreference_node_can_pass_locals tests/test_ext.py::TestExtensions::test_do tests/test_ext.py::TestExtensions::test_loop_controls tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr tests/test_filters.py::TestFilter::test_filter_undefined_in_elif tests/test_filters.py::TestFilter::test_filter_undefined_in_else tests/test_filters.py::TestFilter::test_filter_undefined_in_if tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if tests/test_filters.py::TestFilter::test_groupby tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_groupby_multidot tests/test_filters.py::TestFilter::test_groupby_tuple_index tests/test_imports.py::TestImports::test_exports tests/test_imports.py::TestIncludes::test_context_include_with_overrides tests/test_inheritance.py::TestInheritance::test_required_with_scope tests/test_inheritance.py::TestInheritance::test_scoped_block tests/test_inheritance.py::TestInheritance::test_scoped_block_after_inheritance tests/test_inheritance.py::TestInheritance::test_super_in_scoped_block tests/test_lexnparse.py::TestLexer::test_balancing tests/test_lexnparse.py::TestLexer::test_comments tests/test_lexnparse.py::TestLstripBlocks::test_comment_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_no_lstrip tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_with_manual tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket_compact tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_consume_after_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_consume_before_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_compact tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_with_manual tests/test_lexnparse.py::TestParser::test_comment_syntax tests/test_lexnparse.py::TestParser::test_erb_syntax tests/test_lexnparse.py::TestParser::test_error_messages tests/test_lexnparse.py::TestParser::test_line_syntax tests/test_lexnparse.py::TestParser::test_line_syntax_priority tests/test_lexnparse.py::TestParser::test_php_syntax tests/test_lexnparse.py::TestSyntax::test_bool tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_grouping tests/test_lexnparse.py::TestSyntax::test_inop tests/test_lexnparse.py::TestSyntax::test_localset tests/test_lexnparse.py::TestSyntax::test_notin tests/test_lexnparse.py::TestSyntax::test_test_chaining tests/test_lexnparse.py::TestSyntax::test_tuple_expr tests/test_loader.py::TestModuleLoader::test_log tests/test_nativetypes.py::test_block 'tests/test_nativetypes.py::test_booleans[{{ None is none }}-True]' tests/test_nativetypes.py::test_is_defined_native_return tests/test_nativetypes.py::test_loop_look_alike tests/test_nativetypes.py::test_loops tests/test_nativetypes.py::test_loops_with_ints tests/test_regression.py::TestBug::test_call_with_args tests/test_regression.py::TestBug::test_caller_scoping tests/test_regression.py::TestBug::test_else_loop_bug tests/test_regression.py::TestBug::test_extends_output_bugs tests/test_regression.py::TestBug::test_loop_call_loop tests/test_regression.py::TestBug::test_loop_include tests/test_regression.py::TestBug::test_macro_scoping tests/test_regression.py::TestBug::test_macro_var_bug tests/test_regression.py::TestBug::test_macro_var_bug_advanced tests/test_regression.py::TestBug::test_nested_for_else tests/test_regression.py::TestBug::test_nested_loop_scoping tests/test_regression.py::TestBug::test_old_macro_loop_scoping_bug tests/test_regression.py::TestBug::test_pass_context_block_and_loop tests/test_regression.py::TestBug::test_pass_context_loop_vars tests/test_regression.py::TestBug::test_pass_context_scoped_loop_vars tests/test_regression.py::TestBug::test_pass_context_with_select tests/test_regression.py::TestBug::test_recursive_loop_bug tests/test_regression.py::TestBug::test_recursive_loop_compile tests/test_regression.py::TestBug::test_recursive_loop_filter tests/test_regression.py::TestBug::test_scoped_block_loop_vars tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug_twoframe tests/test_regression.py::TestBug::test_subproperty_if tests/test_regression.py::TestBug::test_variable_reuse tests/test_regression.py::TestCorner::test_assigned_scoping tests/test_regression.py::TestCorner::test_closure_scoping tests/test_runtime.py::test_iterator_not_advanced_early tests/test_runtime.py::test_loop_idx tests/test_runtime.py::test_loop_idx0 tests/test_tests.py::TestTestsCase::test_compare_aliases[eq\ 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[eq\ 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge\ 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge\ 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt\ 1-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt\ 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le\ 1-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le\ 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt\ 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt\ 3-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne\ 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne\ 3-True] tests/test_tests.py::TestTestsCase::test_defined tests/test_tests.py::TestTestsCase::test_equalto tests/test_tests.py::TestTestsCase::test_escaped tests/test_tests.py::TestTestsCase::test_even tests/test_tests.py::TestTestsCase::test_greaterthan tests/test_tests.py::TestTestsCase::test_in tests/test_tests.py::TestTestsCase::test_lessthan tests/test_tests.py::TestTestsCase::test_lower tests/test_tests.py::TestTestsCase::test_multiple_tests tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas 'tests/test_tests.py::TestTestsCase::test_types["foo" is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types["foo" is iterable-True]' 'tests/test_tests.py::TestTestsCase::test_types["foo" is mapping-False]' 'tests/test_tests.py::TestTestsCase::test_types["foo" is sequence-True]' 'tests/test_tests.py::TestTestsCase::test_types["foo" is string-True]' 'tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is float-False]' 'tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is integer-True]' 'tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[0 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[0 is false-False]' 'tests/test_tests.py::TestTestsCase::test_types[0 is true-False]' 'tests/test_tests.py::TestTestsCase::test_types[0.0 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[1 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[1 is false-False]' 'tests/test_tests.py::TestTestsCase::test_types[1 is true-False]' 'tests/test_tests.py::TestTestsCase::test_types[1.0 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[3.14159 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[3.14159 is integer-False]' 'tests/test_tests.py::TestTestsCase::test_types[3.14159 is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[4.2 is float-True]' 'tests/test_tests.py::TestTestsCase::test_types[42 is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is false-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is float-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is integer-True]' 'tests/test_tests.py::TestTestsCase::test_types[42 is iterable-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is mapping-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is none-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[42 is sequence-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is string-False]' 'tests/test_tests.py::TestTestsCase::test_types[42 is true-False]' 'tests/test_tests.py::TestTestsCase::test_types[[1, 2, 3] is sequence-True]' 'tests/test_tests.py::TestTestsCase::test_types[[] is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types[[] is iterable-True]' 'tests/test_tests.py::TestTestsCase::test_types[[] is mapping-False]' 'tests/test_tests.py::TestTestsCase::test_types[[] is sequence-True]' 'tests/test_tests.py::TestTestsCase::test_types[complex is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[false is boolean-True]' 'tests/test_tests.py::TestTestsCase::test_types[false is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is false-True]' 'tests/test_tests.py::TestTestsCase::test_types[false is float-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is integer-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is iterable-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is mapping-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is none-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[false is sequence-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is string-False]' 'tests/test_tests.py::TestTestsCase::test_types[false is true-False]' 'tests/test_tests.py::TestTestsCase::test_types[mydict is mapping-True]' 'tests/test_tests.py::TestTestsCase::test_types[none is boolean-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is false-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is float-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is integer-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is iterable-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is mapping-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is none-True]' 'tests/test_tests.py::TestTestsCase::test_types[none is number-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is sequence-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is string-False]' 'tests/test_tests.py::TestTestsCase::test_types[none is true-False]' 'tests/test_tests.py::TestTestsCase::test_types[range is callable-True]' 'tests/test_tests.py::TestTestsCase::test_types[range(5) is iterable-True]' 'tests/test_tests.py::TestTestsCase::test_types[true is boolean-True]' 'tests/test_tests.py::TestTestsCase::test_types[true is false-False]' 'tests/test_tests.py::TestTestsCase::test_types[true is float-False]' 'tests/test_tests.py::TestTestsCase::test_types[true is integer-False]' 'tests/test_tests.py::TestTestsCase::test_types[true is none-False]' 'tests/test_tests.py::TestTestsCase::test_types[true is number-True]' 'tests/test_tests.py::TestTestsCase::test_types[true is string-False]' 'tests/test_tests.py::TestTestsCase::test_types[true is true-True]' 'tests/test_tests.py::TestTestsCase::test_types[{} is callable-False]' 'tests/test_tests.py::TestTestsCase::test_types[{} is iterable-True]' 'tests/test_tests.py::TestTestsCase::test_types[{} is mapping-True]' 'tests/test_tests.py::TestTestsCase::test_types[{} is sequence-True]' tests/test_tests.py::TestTestsCase::test_upper tests/test_tests.py::test_name_undefined tests/test_tests.py::test_name_undefined_in_if -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 1m 57s</sub>
+
+### 💬 Copilot
+
+The container invocation from the generic harness isn’t available here, so I’m switching to the repo’s task-specific container setup and continuing there.
+
+---
+
+<sub>⏱️ 1m 58s</sub>
+
+### ✅ `bash`
+
+**Inspect available container configuration**
+
+$ cd /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo && printf 'DEPS_IMAGE=%s\n' "$DEPS_IMAGE" && docker ps --format '{{.Names}}' | cat
+
+<details>
+<summary>6 lines</summary>
+
+```
+DEPS_IMAGE=
+bugbash-d3ea811b
+bugbash-1a43563f
+bugbash-2225618b
+bugbash-c0d02085
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 8s</sub>
+
+### ✅ `bash`
+
+**Run required baseline pytest selection**
+
+$ sed -n '48p' /tmp/prompt_ca7e10ee.txt | bash
+
+```
+bash: -c: line 1: syntax error near unexpected token `('
+bash: -c: line 1: `cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables tests/test_api.py::TestStreaming::test_basic_streaming tests/test_api.py::TestStreaming::test_buffered_streaming tests/test_api.py::TestUndefined::test_chainable_undefined tests/test_api.py::TestUndefined::test_debug_undefined tests/test_api.py::TestUndefined::test_default_undefined tests/test_api.py::TestUndefined::test_logging_undefined tests/test_api.py::TestUndefined::test_strict_undefined tests/test_async.py::TestAsyncForLoop::test_awaitable_property_slicing tests/test_async.py::TestAsyncForLoop::test_call_in_loop tests/test_async.py::TestAsyncForLoop::test_changed tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>0] tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>1] tests/test_async.py::TestAsyncForLoop::test_context_vars[auto_aiter] tests/test_async.py::TestAsyncForLoop::test_context_vars[iter] tests/test_async.py::TestAsyncForLoop::test_context_vars[reversed] tests/test_async.py::TestAsyncForLoop::test_cycling tests/test_async.py::TestAsyncForLoop::test_else tests/test_async.py::TestAsyncForLoop::test_empty_blocks tests/test_async.py::TestAsyncForLoop::test_lookaround tests/test_async.py::TestAsyncForLoop::test_loop_errors[asyncio] tests/test_async.py::TestAsyncForLoop::test_loop_errors[trio] tests/test_async.py::TestAsyncForLoop::test_loop_filter tests/test_async.py::TestAsyncForLoop::test_looploop tests/test_async.py::TestAsyncForLoop::test_noniter tests/test_async.py::TestAsyncForLoop::test_nonrecursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_recursive tests/test_async.py::TestAsyncForLoop::test_recursive_depth tests/test_async.py::TestAsyncForLoop::test_recursive_depth0 tests/test_async.py::TestAsyncForLoop::test_recursive_empty_loop_iter tests/test_async.py::TestAsyncForLoop::test_recursive_lookaround tests/test_async.py::TestAsyncForLoop::test_recursive_loop_filter tests/test_async.py::TestAsyncForLoop::test_reversed_bug tests/test_async.py::TestAsyncForLoop::test_scope tests/test_async.py::TestAsyncForLoop::test_scoped_loop_var tests/test_async.py::TestAsyncForLoop::test_scoped_special_var tests/test_async.py::TestAsyncForLoop::test_scoping_bug tests/test_async.py::TestAsyncForLoop::test_simple tests/test_async.py::TestAsyncForLoop::test_unpacking tests/test_async.py::TestAsyncForLoop::test_varlen tests/test_async.py::TestAsyncImports::test_exports[asyncio] tests/test_async.py::TestAsyncImports::test_exports[trio] tests/test_async.py::TestAsyncIncludes::test_context_include_with_overrides tests/test_async.py::test_async_generate tests/test_async.py::test_async_iteration_in_templates tests/test_async.py::test_async_iteration_in_templates_extended tests/test_async.py::test_basic_async[asyncio] tests/test_async.py::test_basic_async[trio] tests/test_async.py::test_basic_generate_async[asyncio] tests/test_async.py::test_basic_generate_async[trio] tests/test_async.py::test_chainable_undefined_aiter[asyncio] tests/test_async.py::test_chainable_undefined_aiter[trio] tests/test_async_filters.py::test_groupby[<lambda>0] tests/test_async_filters.py::test_groupby[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_groupby_multidot[<lambda>0] tests/test_async_filters.py::test_groupby_multidot[<lambda>1] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>0] tests/test_async_filters.py::test_groupby_tuple_index[<lambda>1] tests/test_compile.py::test_loop_set_vars_unpacking_deterministic tests/test_core_tags.py::TestForLoop::test_call_in_loop tests/test_core_tags.py::TestForLoop::test_changed tests/test_core_tags.py::TestForLoop::test_context_vars tests/test_core_tags.py::TestForLoop::test_cycling tests/test_core_tags.py::TestForLoop::test_else tests/test_core_tags.py::TestForLoop::test_else_scoping_item tests/test_core_tags.py::TestForLoop::test_empty_blocks tests/test_core_tags.py::TestForLoop::test_intended_scoping_with_set tests/test_core_tags.py::TestForLoop::test_lookaround tests/test_core_tags.py::TestForLoop::test_loop_errors tests/test_core_tags.py::TestForLoop::test_loop_filter tests/test_core_tags.py::TestForLoop::test_looploop tests/test_core_tags.py::TestForLoop::test_noniter tests/test_core_tags.py::TestForLoop::test_recursive tests/test_core_tags.py::TestForLoop::test_recursive_depth tests/test_core_tags.py::TestForLoop::test_recursive_depth0 tests/test_core_tags.py::TestForLoop::test_recursive_empty_loop_iter tests/test_core_tags.py::TestForLoop::test_recursive_lookaround tests/test_core_tags.py::TestForLoop::test_reversed_bug tests/test_core_tags.py::TestForLoop::test_scope tests/test_core_tags.py::TestForLoop::test_scoped_loop_var tests/test_core_tags.py::TestForLoop::test_scoped_special_var tests/test_core_tags.py::TestForLoop::test_scoping_bug tests/test_core_tags.py::TestForLoop::test_simple tests/test_core_tags.py::TestForLoop::test_unpacking tests/test_core_tags.py::TestForLoop::test_varlen tests/test_core_tags.py::TestMacros::test_caller_undefined tests/test_core_tags.py::TestSet::test_namespace_loop tests/test_debug.py::TestDebug::test_syntax_error tests/test_ext.py::TestAutoEscape::test_overlay_scopes tests/test_ext.py::TestExtensions::test_contextreference_node_can_pass_locals tests/test_ext.py::TestExtensions::test_do tests/test_ext.py::TestExtensions::test_loop_controls tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr tests/test_filters.py::TestFilter::test_filter_undefined_in_elif tests/test_filters.py::TestFilter::test_filter_undefined_in_else tests/test_filters.py::TestFilter::test_filter_undefined_in_if tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if tests/test_filters.py::TestFilter::test_groupby tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_groupby_multidot tests/test_filters.py::TestFilter::test_groupby_tuple_index tests/test_imports.py::TestImports::test_exports tests/test_imports.py::TestIncludes::test_context_include_with_overrides tests/test_inheritance.py::TestInheritance::test_required_with_scope tests/test_inheritance.py::TestInheritance::test_scoped_block tests/test_inheritance.py::TestInheritance::test_scoped_block_after_inheritance tests/test_inheritance.py::TestInheritance::test_super_in_scoped_block tests/test_lexnparse.py::TestLexer::test_balancing tests/test_lexnparse.py::TestLexer::test_comments tests/test_lexnparse.py::TestLstripBlocks::test_comment_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_no_lstrip tests/test_lexnparse.py::TestLstripBlocks::test_erb_syntax_with_manual tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_angle_bracket_compact tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_consume_after_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_consume_before_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_inside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_outside_with_new_line tests/test_lexnparse.py::TestLstripBlocks::test_lstrip_trim_blocks_without_new_line tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_compact tests/test_lexnparse.py::TestLstripBlocks::test_php_syntax_with_manual tests/test_lexnparse.py::TestParser::test_comment_syntax tests/test_lexnparse.py::TestParser::test_erb_syntax tests/test_lexnparse.py::TestParser::test_error_messages tests/test_lexnparse.py::TestParser::test_line_syntax tests/test_lexnparse.py::TestParser::test_line_syntax_priority tests/test_lexnparse.py::TestParser::test_php_syntax tests/test_lexnparse.py::TestSyntax::test_bool tests/test_lexnparse.py::TestSyntax::test_const tests/test_lexnparse.py::TestSyntax::test_grouping tests/test_lexnparse.py::TestSyntax::test_inop tests/test_lexnparse.py::TestSyntax::test_localset tests/test_lexnparse.py::TestSyntax::test_notin tests/test_lexnparse.py::TestSyntax::test_test_chaining tests/test_lexnparse.py::TestSyntax::test_tuple_expr tests/test_loader.py::TestModuleLoader::test_log tests/test_nativetypes.py::test_block tests/test_nativetypes.py::test_booleans[{{ None is none }}-True] tests/test_nativetypes.py::test_is_defined_native_return tests/test_nativetypes.py::test_loop_look_alike tests/test_nativetypes.py::test_loops tests/test_nativetypes.py::test_loops_with_ints tests/test_regression.py::TestBug::test_call_with_args tests/test_regression.py::TestBug::test_caller_scoping tests/test_regression.py::TestBug::test_else_loop_bug tests/test_regression.py::TestBug::test_extends_output_bugs tests/test_regression.py::TestBug::test_loop_call_loop tests/test_regression.py::TestBug::test_loop_include tests/test_regression.py::TestBug::test_macro_scoping tests/test_regression.py::TestBug::test_macro_var_bug tests/test_regression.py::TestBug::test_macro_var_bug_advanced tests/test_regression.py::TestBug::test_nested_for_else tests/test_regression.py::TestBug::test_nested_loop_scoping tests/test_regression.py::TestBug::test_old_macro_loop_scoping_bug tests/test_regression.py::TestBug::test_pass_context_block_and_loop tests/test_regression.py::TestBug::test_pass_context_loop_vars tests/test_regression.py::TestBug::test_pass_context_scoped_loop_vars tests/test_regression.py::TestBug::test_pass_context_with_select tests/test_regression.py::TestBug::test_recursive_loop_bug tests/test_regression.py::TestBug::test_recursive_loop_compile tests/test_regression.py::TestBug::test_recursive_loop_filter tests/test_regression.py::TestBug::test_scoped_block_loop_vars tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug tests/test_regression.py::TestBug::test_stacked_locals_scoping_bug_twoframe tests/test_regression.py::TestBug::test_subproperty_if tests/test_regression.py::TestBug::test_variable_reuse tests/test_regression.py::TestCorner::test_assigned_scoping tests/test_regression.py::TestCorner::test_closure_scoping tests/test_runtime.py::test_iterator_not_advanced_early tests/test_runtime.py::test_loop_idx tests/test_runtime.py::test_loop_idx0 tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[eq 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ge 3-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 1-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[gt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 1-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[le 2-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[lt 3-True] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 2-False] tests/test_tests.py::TestTestsCase::test_compare_aliases[ne 3-True] tests/test_tests.py::TestTestsCase::test_defined tests/test_tests.py::TestTestsCase::test_equalto tests/test_tests.py::TestTestsCase::test_escaped tests/test_tests.py::TestTestsCase::test_even tests/test_tests.py::TestTestsCase::test_greaterthan tests/test_tests.py::TestTestsCase::test_in tests/test_tests.py::TestTestsCase::test_lessthan tests/test_tests.py::TestTestsCase::test_lower tests/test_tests.py::TestTestsCase::test_multiple_tests tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas tests/test_tests.py::TestTestsCase::test_types[foo is callable-False] tests/test_tests.py::TestTestsCase::test_types[foo is iterable-True] tests/test_tests.py::TestTestsCase::test_types[foo is mapping-False] tests/test_tests.py::TestTestsCase::test_types[foo is sequence-True] tests/test_tests.py::TestTestsCase::test_types[foo is string-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is float-False] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is integer-True] tests/test_tests.py::TestTestsCase::test_types[(10 ** 100) is number-True] tests/test_tests.py::TestTestsCase::test_types[0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[0 is false-False] tests/test_tests.py::TestTestsCase::test_types[0 is true-False] tests/test_tests.py::TestTestsCase::test_types[0.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[1 is false-False] tests/test_tests.py::TestTestsCase::test_types[1 is true-False] tests/test_tests.py::TestTestsCase::test_types[1.0 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is integer-False] tests/test_tests.py::TestTestsCase::test_types[3.14159 is number-True] tests/test_tests.py::TestTestsCase::test_types[4.2 is float-True] tests/test_tests.py::TestTestsCase::test_types[42 is boolean-False] tests/test_tests.py::TestTestsCase::test_types[42 is callable-False] tests/test_tests.py::TestTestsCase::test_types[42 is false-False] tests/test_tests.py::TestTestsCase::test_types[42 is float-False] tests/test_tests.py::TestTestsCase::test_types[42 is integer-True] tests/test_tests.py::TestTestsCase::test_types[42 is iterable-False] tests/test_tests.py::TestTestsCase::test_types[42 is mapping-False] tests/test_tests.py::TestTestsCase::test_types[42 is none-False] tests/test_tests.py::TestTestsCase::test_types[42 is number-True] tests/test_tests.py::TestTestsCase::test_types[42 is sequence-False] tests/test_tests.py::TestTestsCase::test_types[42 is string-False] tests/test_tests.py::TestTestsCase::test_types[42 is true-False] tests/test_tests.py::TestTestsCase::test_types[[1, 2, 3] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[[] is callable-False] tests/test_tests.py::TestTestsCase::test_types[[] is iterable-True] tests/test_tests.py::TestTestsCase::test_types[[] is mapping-False] tests/test_tests.py::TestTestsCase::test_types[[] is sequence-True] tests/test_tests.py::TestTestsCase::test_types[complex is number-True] tests/test_tests.py::TestTestsCase::test_types[false is boolean-True] tests/test_tests.py::TestTestsCase::test_types[false is callable-False] tests/test_tests.py::TestTestsCase::test_types[false is false-True] tests/test_tests.py::TestTestsCase::test_types[false is float-False] tests/test_tests.py::TestTestsCase::test_types[false is integer-False] tests/test_tests.py::TestTestsCase::test_types[false is iterable-False] tests/test_tests.py::TestTestsCase::test_types[false is mapping-False] tests/test_tests.py::TestTestsCase::test_types[false is none-False] tests/test_tests.py::TestTestsCase::test_types[false is number-True] tests/test_tests.py::TestTestsCase::test_types[false is sequence-False] tests/test_tests.py::TestTestsCase::test_types[false is string-False] tests/test_tests.py::TestTestsCase::test_types[false is true-False] tests/test_tests.py::TestTestsCase::test_types[mydict is mapping-True] tests/test_tests.py::TestTestsCase::test_types[none is boolean-False] tests/test_tests.py::TestTestsCase::test_types[none is callable-False] tests/test_tests.py::TestTestsCase::test_types[none is false-False] tests/test_tests.py::TestTestsCase::test_types[none is float-False] tests/test_tests.py::TestTestsCase::test_types[none is integer-False] tests/test_tests.py::TestTestsCase::test_types[none is iterable-False] tests/test_tests.py::TestTestsCase::test_types[none is mapping-False] tests/test_tests.py::TestTestsCase::test_types[none is none-True] tests/test_tests.py::TestTestsCase::test_types[none is number-False] tests/test_tests.py::TestTestsCase::test_types[none is sequence-False] tests/test_tests.py::TestTestsCase::test_types[none is string-False] tests/test_tests.py::TestTestsCase::test_types[none is true-False] tests/test_tests.py::TestTestsCase::test_types[range is callable-True] tests/test_tests.py::TestTestsCase::test_types[range(5) is iterable-True] tests/test_tests.py::TestTestsCase::test_types[true is boolean-True] tests/test_tests.py::TestTestsCase::test_types[true is false-False] tests/test_tests.py::TestTestsCase::test_types[true is float-False] tests/test_tests.py::TestTestsCase::test_types[true is integer-False] tests/test_tests.py::TestTestsCase::test_types[true is none-False] tests/test_tests.py::TestTestsCase::test_types[true is number-True] tests/test_tests.py::TestTestsCase::test_types[true is string-False] tests/test_tests.py::TestTestsCase::test_types[true is true-True] tests/test_tests.py::TestTestsCase::test_types[{} is callable-False] tests/test_tests.py::TestTestsCase::test_types[{} is iterable-True] tests/test_tests.py::TestTestsCase::test_types[{} is mapping-True] tests/test_tests.py::TestTestsCase::test_types[{} is sequence-True] tests/test_tests.py::TestTestsCase::test_upper tests/test_tests.py::test_name_undefined tests/test_tests.py::test_name_undefined_in_if -xvs'
+<exited with exit code 2>
+```
+
+
+---
+
+<sub>⏱️ 2m 26s</sub>
+
+### 💬 Copilot
+
+The provided one-liner is shell-fragile because some parametrized test IDs contain spaces and parentheses. I’m reconstructing the exact pytest arg list programmatically and running the same selection directly through `docker exec` so the intended coverage still runs.
+
+---
+
+<sub>⏱️ 2m 27s</sub>
+
+### ✅ `bash`
+
+**Run required baseline pytest selection via docker exec**
+
+$ python3 - <<'PY'
+import pathlib, re, shlex, subprocess, sys
+text = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text()
+m = re.search(r'docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest (.*)"', text, re.S)
+if not m:
+    raise SystemExit('pytest command not found in prompt file')
+args = shlex.split(m.group(1))
+cmd = ['docker', 'exec', 'bugbash-c0d02085', 'python3', '-m', 'pytest', *args]
+raise SystemExit(subprocess.run(cmd).returncode)
+PY
+
+<details>
+<summary>9 lines</summary>
+
+````
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+__main__.py: error: argument -s: ignored explicit argument '\n```\n\n## Workflow\n1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo.\n   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.\n2. **Root Cause**: Analyze the problem statement to identify the root cause.\n3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo.\n4. **Validate**: Run tests to confirm your fix works and nothing else breaks:\n   docker exec bugbash-c0d02085 bash -c cd'
+<exited with exit code 4>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 34s</sub>
+
+### ✅ `bash`
+
+**Run required baseline pytest selection via docker exec**
+
+$ python3 - <<'PY'
+import pathlib, shlex, subprocess
+line = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text().splitlines()[47]
+prefix = 'docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest '
+suffix = '"'
+assert line.startswith(prefix) and line.endswith(suffix), line
+args = shlex.split(line[len(prefix):-len(suffix)])
+cmd = ['docker', 'exec', 'bugbash-c0d02085', 'python3', '-m', 'pytest', *args]
+raise SystemExit(subprocess.run(cmd).returncode)
+PY
+
+<details>
+<summary>16 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 0 items
+
+============================ no tests ran in 0.01s =============================
+ERROR: file or directory not found: 1,
+<exited with exit code 4>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 46s</sub>
+
+### ✅ `bash`
+
+**Inspect prompt test command extraction**
+
+$ python3 - <<'PY'
+import pathlib, re
+text = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text()
+cmds = re.findall(r'docker exec bugbash-c0d02085 bash -c "(.*?)"', text, re.S)
+print('count', len(cmds))
+for i, c in enumerate(cmds):
+    print('---', i, '---')
+    print(c[:200].replace('\n','\\n'))
+    print('...')
+    print(c[-200:].replace('\n','\\n'))
+PY
+
+<details>
+<summary>20 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+count 3
+--- 0 ---
+cd /repo && pip install -e .
+...
+cd /repo && pip install -e .
+--- 1 ---
+cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables t
+...
+ tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas tests/test_tests.py::TestTestsCase::test_types[
+--- 2 ---
+cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_api.py::TestMeta::test_find_undeclared_variables t
+...
+ tests/test_tests.py::TestTestsCase::test_no_paren_for_arg1 tests/test_tests.py::TestTestsCase::test_odd tests/test_tests.py::TestTestsCase::test_sameas tests/test_tests.py::TestTestsCase::test_types[
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 56s</sub>
+
+### ✅ `bash`
+
+**Parse final pytest command body**
+
+$ python3 - <<'PY'
+import pathlib, shlex
+text = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text()
+needle = 'docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest '
+starts = []
+pos = 0
+while True:
+    i = text.find(needle, pos)
+    if i == -1:
+        break
+    starts.append(i)
+    pos = i + 1
+print('starts', starts)
+start = starts[-1] + len(needle)
+end = text.find(' -xvs"', start)
+print('end', end)
+body = text[start:end + len(' -xvs')]
+print('body-start', body[:120].replace('\n','\\n'))
+print('body-end', body[-120:].replace('\n','\\n'))
+args = shlex.split(body)
+print('argc', len(args))
+print('last3', args[-3:])
+PY
+
+<details>
+<summary>13 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+starts [2428, 20900]
+end 38697
+body-start tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_sandbox_max_range tests/test_
+body-end ::TestTestsCase::test_upper tests/test_tests.py::test_name_undefined tests/test_tests.py::test_name_undefined_in_if -xvs
+argc 477
+last3 ['tests/test_tests.py::test_name_undefined', 'tests/test_tests.py::test_name_undefined_in_if', '-xvs']
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 2s</sub>
+
+### ✅ `bash`
+
+**Run required baseline pytest selection via docker exec**
+
+$ python3 - <<'PY'
+import pathlib, shlex, subprocess
+text = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text()
+needle = 'docker exec bugbash-c0d02085 bash -c "cd /repo && python3 -m pytest '
+starts = []
+pos = 0
+while True:
+    i = text.find(needle, pos)
+    if i == -1:
+        break
+    starts.append(i)
+    pos = i + 1
+start = starts[-1] + len(needle)
+end = text.find(' -xvs"', start)
+args = shlex.split(text[start:end + len(' -xvs')])
+cmd = ['docker', 'exec', 'bugbash-c0d02085', 'python3', '-m', 'pytest', *args]
+raise SystemExit(subprocess.run(cmd).returncode)
+PY
+
+<details>
+<summary>16 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... ERROR: file or directory not found: 1,
+
+collected 0 items
+
+============================ no tests ran in 0.01s =============================
+<exited with exit code 4>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 11s</sub>
+
+### ✅ `bash`
+
+**Show raw prompt fragment around multiline test ids**
+
+$ python3 - <<'PY'
+import pathlib
+text = pathlib.Path('/tmp/prompt_ca7e10ee.txt').read_text()
+needle = 'tests/test_async_filters.py::test_groupby_case'
+idx = text.find(needle)
+print(text[idx:idx+250].replace('\n','\\n'))
+PY
+
+<details>
+<summary>8 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_groupby_multidot[<lambda>0] tests/test_async_filters.py::test_groupby_mult
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 22s</sub>
+
+### 💬 Copilot
+
+The parametrized node IDs in the prompt include literal newlines, so replaying that exact shell snippet is malformed. I’m using a stricter validation path instead: the repo’s full pytest run in the task container, which covers the broken parser paths and avoids dropping tests because of shell parsing.
+
+---
+
+<sub>⏱️ 3m 24s</sub>
+
+### ✅ `bash`
+
+**Run baseline full pytest in task container**
+
+$ docker exec -w /repo bugbash-c0d02085 python3 -m pytest -xvs
+
+<details>
+<summary>33 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 911 items
+
+tests/test_api.py::TestExtendedAPI::test_item_and_attribute PASSED
+tests/test_api.py::TestExtendedAPI::test_finalize FAILED
+
+=================================== FAILURES ===================================
+________________________ TestExtendedAPI.test_finalize _________________________
+
+self = <test_api.TestExtendedAPI object at 0x7ea04daf16f0>
+
+    def test_finalize(self):
+        e = Environment(finalize=lambda v: "" if v is None else v)
+>       t = e.from_string("{% for item in seq %}|{{ item }}{% endfor %}")
+
+tests/test_api.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/jinja2/environment.py:1108: in from_string
+    return cls.from_code(self, self.compile(source), gs, None)
+src/jinja2/environment.py:770: in compile
+    self.handle_exception(source=source_hint)
+src/jinja2/environment.py:941: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jinja2.exceptions.TemplateSyntaxError: expected token 'in', got 'in'
+
+<unknown>:1: TemplateSyntaxError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::TestExtendedAPI::test_finalize - jinja2.exceptions....
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 1 passed in 1.00s ==========================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 34s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py\n@@\n-            elif token == \"keyword\":\n-                token = value_str\n+            elif token == \"keyword\":\n+                # The parser contract expects expression keywords like ``in``\n+                # and ``is`` to arrive as name tokens with keyword values.\n+                token = TOKEN_NAME\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo/src/jinja2/lexer.py
+```
+
+
+---
+
+<sub>⏱️ 3m 40s</sub>
+
+### 💬 Copilot
+
+The fix is in the lexer wrapper, not the parser: keyword preclassification can stay, but those tokens still need to surface as `name` tokens so the existing parser keeps working. I’m checking the failing case first, then the full suite.
+
+---
+
+<sub>⏱️ 3m 41s</sub>
+
+### ✅ `bash`
+
+**Run failing test after lexer fix**
+
+$ docker exec -w /repo bugbash-c0d02085 python3 -m pytest tests/test_api.py::TestExtendedAPI::test_finalize -xvs
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/test_api.py::TestExtendedAPI::test_finalize PASSED
+
+============================== 1 passed in 0.02s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 40s</sub>
+
+### ✅ `bash`
+
+**Show current lexer patch**
+
+$ cd /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo && git --no-pager diff -- src/jinja2/lexer.py
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+diff --git a/src/jinja2/lexer.py b/src/jinja2/lexer.py
+index f134b6b..2f291cf 100644
+--- a/src/jinja2/lexer.py
++++ b/src/jinja2/lexer.py
+@@ -644,7 +644,9 @@ class Lexer:
+             elif token == TOKEN_DATA:
+                 value = self._normalize_newlines(value_str)
+             elif token == "keyword":
+-                token = value_str
++                # The parser contract expects expression keywords like ``in``
++                # and ``is`` to arrive as name tokens with keyword values.
++                token = TOKEN_NAME
+             elif token == TOKEN_NAME:
+                 value = value_str
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 47s</sub>
+
+### ✅ `bash`
+
+**Run full pytest suite after fix**
+
+$ docker exec -w /repo bugbash-c0d02085 python3 -m pytest -xvs
+
+<details>
+<summary>15 lines</summary>
+
+```
+Output too large to read at once (60.5 KB). Saved to: /tmp/copilot-tool-output-1776835605317-1sz04c.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 911 items
+
+tests/test_api.py::TestExtendedAPI::test_item_and_attribute PASSED
+tests/test_api.py::TestExtendedAPI::test_finalize PASSED
+tests/test_api.py::TestExtendedAPI::test_finalize_con
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 53s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776835605317-1sz04c.txt.**
+
+/tmp/copilot-tool-output-1776835605317-1sz04c.txt (lines -40--1)
+
+<details>
+<summary>314 lines</summary>
+
+```
+-40. ============================= test session starts ==============================
+-39. platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+-38. cachedir: .pytest_cache
+-37. rootdir: /repo
+-36. configfile: pyproject.toml
+-35. testpaths: tests
+-34. plugins: anyio-4.9.0, timeout-2.4.0
+-33. collecting ... collected 911 items
+-32. 
+-31. tests/test_api.py::TestExtendedAPI::test_item_and_attribute PASSED
+-30. tests/test_api.py::TestExtendedAPI::test_finalize PASSED
+-29. tests/test_api.py::TestExtendedAPI::test_finalize_constant_expression PASSED
+-28. tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data PASSED
+-27. tests/test_api.py::TestExtendedAPI::test_context_finalize PASSED
+-26. tests/test_api.py::TestExtendedAPI::test_eval_finalize PASSED
+-25. tests/test_api.py::TestExtendedAPI::test_env_autoescape PASSED
+-24. tests/test_api.py::TestExtendedAPI::test_cycler PASSED
+-23. tests/test_api.py::TestExtendedAPI::test_expressions PASSED
+-22. tests/test_api.py::TestExtendedAPI::test_template_passthrough PASSED
+-21. tests/test_api.py::TestExtendedAPI::test_get_template_undefined PASSED
+-20. tests/test_api.py::TestExtendedAPI::test_autoescape_autoselect PASSED
+-19. tests/test_api.py::TestExtendedAPI::test_sandbox_max_range PASSED
+-18. tests/test_api.py::TestMeta::test_find_undeclared_variables PASSED
+-17. tests/test_api.py::TestMeta::test_find_refererenced_templates PASSED
+-16. tests/test_api.py::TestMeta::test_find_included_templates PASSED
+-15. tests/test_api.py::TestStreaming::test_basic_streaming PASSED
+-14. tests/test_api.py::TestStreaming::test_buffered_streaming PASSED
+-13. tests/test_api.py::TestStreaming::test_streaming_behavior PASSED
+-12. tests/test_api.py::TestStreaming::test_dump_stream PASSED
+-11. tests/test_api.py::TestUndefined::test_stopiteration_is_undefined PASSED
+-10. tests/test_api.py::TestUndefined::test_undefined_and_special_attributes PASSED
+-9. tests/test_api.py::TestUndefined::test_undefined_attribute_error PASSED
+-8. tests/test_api.py::TestUndefined::test_logging_undefined PASSED
+-7. tests/test_api.py::TestUndefined::test_default_undefined PASSED
+-6. tests/test_api.py::TestUndefined::test_chainable_undefined PASSED
+-5. tests/test_api.py::TestUndefined::test_debug_undefined PASSED
+-4. tests/test_api.py::TestUndefined::test_strict_undefined PASSED
+-3. tests/test_api.py::TestUndefined::test_indexing_gives_undefined PASSED
+-2. tests/test_api.py::TestUndefined::test_none_gives_proper_error PASSED
+-1. tests/test_api.py::TestUndefined::test_object_repr PASSED
+0. tests/test_api.py::TestLowLevel::test_custom_code_generator PASSED
+1. tests/test_api.py::TestLowLevel::test_custom_context PASSED
+2. tests/test_api.py::test_overlay_enable_async PASSED
+3. tests/test_async.py::test_basic_async[asyncio] PASSED
+4. tests/test_async.py::test_basic_async[trio] PASSED
+5. tests/test_async.py::test_await_on_calls[asyncio] PASSED
+6. tests/test_async.py::test_await_on_calls[trio] PASSED
+7. tests/test_async.py::test_await_on_calls_normal_render PASSED
+8. tests/test_async.py::test_await_and_macros[asyncio] PASSED
+9. tests/test_async.py::test_await_and_macros[trio] PASSED
+10. tests/test_async.py::test_async_blocks[asyncio] PASSED
+11. tests/test_async.py::test_async_blocks[trio] PASSED
+12. tests/test_async.py::test_async_generate PASSED
+13. tests/test_async.py::test_async_iteration_in_templates PASSED
+14. tests/test_async.py::test_async_iteration_in_templates_extended PASSED
+15. tests/test_async.py::TestAsyncImports::test_context_imports PASSED
+16. tests/test_async.py::TestAsyncImports::test_trailing_comma PASSED
+17. tests/test_async.py::TestAsyncImports::test_exports[asyncio] PASSED
+18. tests/test_async.py::TestAsyncImports::test_exports[trio] PASSED
+19. tests/test_async.py::TestAsyncImports::test_import_with_globals PASSED
+20. tests/test_async.py::TestAsyncImports::test_import_with_globals_override PASSED
+21. tests/test_async.py::TestAsyncImports::test_from_import_with_globals PASSED
+22. tests/test_async.py::TestAsyncIncludes::test_context_include PASSED
+23. tests/test_async.py::TestAsyncIncludes::test_choice_includes PASSED
+24. tests/test_async.py::TestAsyncIncludes::test_include_ignoring_missing PASSED
+25. tests/test_async.py::TestAsyncIncludes::test_context_include_with_overrides PASSED
+26. tests/test_async.py::TestAsyncIncludes::test_unoptimized_scopes PASSED
+27. tests/test_async.py::TestAsyncIncludes::test_unoptimized_scopes_autoescape PASSED
+28. tests/test_async.py::TestAsyncForLoop::test_simple PASSED
+29. tests/test_async.py::TestAsyncForLoop::test_else PASSED
+30. tests/test_async.py::TestAsyncForLoop::test_empty_blocks PASSED
+31. tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>0] PASSED
+32. tests/test_async.py::TestAsyncForLoop::test_context_vars[iter] PASSED
+33. tests/test_async.py::TestAsyncForLoop::test_context_vars[reversed] PASSED
+34. tests/test_async.py::TestAsyncForLoop::test_context_vars[<lambda>1] PASSED
+35. tests/test_async.py::TestAsyncForLoop::test_context_vars[auto_aiter] PASSED
+36. tests/test_async.py::TestAsyncForLoop::test_cycling PASSED
+37. tests/test_async.py::TestAsyncForLoop::test_lookaround PASSED
+38. tests/test_async.py::TestAsyncForLoop::test_changed PASSED
+39. tests/test_async.py::TestAsyncForLoop::test_scope PASSED
+40. tests/test_async.py::TestAsyncForLoop::test_varlen PASSED
+41. tests/test_async.py::TestAsyncForLoop::test_noniter PASSED
+42. tests/test_async.py::TestAsyncForLoop::test_recursive PASSED
+43. tests/test_async.py::TestAsyncForLoop::test_recursive_lookaround PASSED
+44. tests/test_async.py::TestAsyncForLoop::test_recursive_depth0 PASSED
+45. tests/test_async.py::TestAsyncForLoop::test_recursive_depth PASSED
+46. tests/test_async.py::TestAsyncForLoop::test_looploop PASSED
+47. tests/test_async.py::TestAsyncForLoop::test_reversed_bug PASSED
+48. tests/test_async.py::TestAsyncForLoop::test_loop_errors[asyncio] PASSED
+49. tests/test_async.py::TestAsyncForLoop::test_loop_errors[trio] PASSED
+50. tests/test_async.py::TestAsyncForLoop::test_loop_filter PASSED
+51. tests/test_async.py::TestAsyncForLoop::test_scoped_special_var PASSED
+52. tests/test_async.py::TestAsyncForLoop::test_scoped_loop_var PASSED
+53. tests/test_async.py::TestAsyncForLoop::test_recursive_empty_loop_iter PASSED
+54. tests/test_async.py::TestAsyncForLoop::test_call_in_loop PASSED
+55. tests/test_async.py::TestAsyncForLoop::test_scoping_bug PASSED
+56. tests/test_async.py::TestAsyncForLoop::test_unpacking PASSED
+57. tests/test_async.py::TestAsyncForLoop::test_recursive_loop_filter PASSED
+58. tests/test_async.py::TestAsyncForLoop::test_nonrecursive_loop_filter PASSED
+59. tests/test_async.py::TestAsyncForLoop::test_bare_async PASSED
+60. tests/test_async.py::TestAsyncForLoop::test_awaitable_property_slicing PASSED
+61. tests/test_async.py::test_namespace_awaitable[asyncio] PASSED
+62. tests/test_async.py::test_namespace_awaitable[trio] PASSED
+63. tests/test_async.py::test_chainable_undefined_aiter[asyncio] PASSED
+64. tests/test_async.py::test_chainable_undefined_aiter[trio] PASSED
+65. tests/test_async.py::test_native_async[asyncio] PASSED
+66. tests/test_async.py::test_native_async[trio] PASSED
+67. tests/test_async.py::test_native_list_async[asyncio] PASSED
+68. tests/test_async.py::test_native_list_async[trio] PASSED
+69. tests/test_async.py::test_getitem_after_filter PASSED
+70. tests/test_async.py::test_getitem_after_call PASSED
+71. tests/test_async.py::test_basic_generate_async[asyncio] PASSED
+72. tests/test_async.py::test_basic_generate_async[trio] PASSED
+73. tests/test_async.py::test_include_generate_async[asyncio] PASSED
+74. tests/test_async.py::test_include_generate_async[trio] PASSED
+75. tests/test_async.py::test_blocks_generate_async[asyncio] PASSED
+76. tests/test_async.py::test_blocks_generate_async[trio] PASSED
+77. tests/test_async.py::test_async_extend[asyncio] PASSED
+78. tests/test_async.py::test_async_extend[trio] PASSED
+79. tests/test_async_filters.py::test_first[asyncio-<lambda>0] PASSED
+80. tests/test_async_filters.py::test_first[asyncio-<lambda>1] PASSED
+81. tests/test_async_filters.py::test_first[trio-<lambda>0] PASSED
+82. tests/test_async_filters.py::test_first[trio-<lambda>1] PASSED
+83. tests/test_async_filters.py::test_groupby[<lambda>0] PASSED
+84. tests/test_async_filters.py::test_groupby[<lambda>1] PASSED
+85. tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] PASSED
+86. tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] PASSED
+87. tests/test_async_filters.py::test_groupby_tuple_index[<lambda>0] PASSED
+88. tests/test_async_filters.py::test_groupby_tuple_index[<lambda>1] PASSED
+89. tests/test_async_filters.py::test_groupby_multidot[<lambda>0] PASSED
+90. tests/test_async_filters.py::test_groupby_multidot[<lambda>1] PASSED
+91. tests/test_async_filters.py::test_join_env_int[<lambda>0] PASSED
+92. tests/test_async_filters.py::test_join_env_int[<lambda>1] PASSED
+93. tests/test_async_filters.py::test_join_string_list[<lambda>0] PASSED
+94. tests/test_async_filters.py::test_join_string_list[<lambda>1] PASSED
+95. tests/test_async_filters.py::test_join_attribute[<lambda>0] PASSED
+96. tests/test_async_filters.py::test_join_attribute[<lambda>1] PASSED
+97. tests/test_async_filters.py::test_simple_reject[<lambda>0] PASSED
+98. tests/test_async_filters.py::test_simple_reject[<lambda>1] PASSED
+99. tests/test_async_filters.py::test_bool_reject[<lambda>0] PASSED
+100. tests/test_async_filters.py::test_bool_reject[<lambda>1] PASSED
+101. tests/test_async_filters.py::test_simple_select[<lambda>0] PASSED
+102. tests/test_async_filters.py::test_simple_select[<lambda>1] PASSED
+103. tests/test_async_filters.py::test_bool_select[<lambda>0] PASSED
+104. tests/test_async_filters.py::test_bool_select[<lambda>1] PASSED
+105. tests/test_async_filters.py::test_simple_select_attr[<lambda>0] PASSED
+106. tests/test_async_filters.py::test_simple_select_attr[<lambda>1] PASSED
+107. tests/test_async_filters.py::test_simple_map[<lambda>0] PASSED
+108. tests/test_async_filters.py::test_simple_map[<lambda>1] PASSED
+109. tests/test_async_filters.py::test_map_sum PASSED
+110. tests/test_async_filters.py::test_attribute_map[<lambda>0] PASSED
+111. tests/test_async_filters.py::test_attribute_map[<lambda>1] PASSED
+112. tests/test_async_filters.py::test_empty_map PASSED
+113. tests/test_async_filters.py::test_sum[<lambda>0] PASSED
+114. tests/test_async_filters.py::test_sum[<lambda>1] PASSED
+115. tests/test_async_filters.py::test_sum_attributes[<lambda>0] PASSED
+116. tests/test_async_filters.py::test_sum_attributes[<lambda>1] PASSED
+117. tests/test_async_filters.py::test_sum_attributes_nested PASSED
+118. tests/test_async_filters.py::test_sum_attributes_tuple PASSED
+119. tests/test_async_filters.py::test_slice[<lambda>0] PASSED
+120. tests/test_async_filters.py::test_slice[<lambda>1] PASSED
+121. tests/test_async_filters.py::test_unique_with_async_gen PASSED
+122. tests/test_async_filters.py::test_custom_async_filter[asyncio] PASSED
+123. tests/test_async_filters.py::test_custom_async_filter[trio] PASSED
+124. tests/test_async_filters.py::test_custom_async_iteratable_filter[asyncio-<lambda>0] PASSED
+125. tests/test_async_filters.py::test_custom_async_iteratable_filter[asyncio-<lambda>1] PASSED
+126. tests/test_async_filters.py::test_custom_async_iteratable_filter[trio-<lambda>0] PASSED
+127. tests/test_async_filters.py::test_custom_async_iteratable_filter[trio-<lambda>1] PASSED
+128. tests/test_bytecode_cache.py::TestByteCodeCache::test_simple PASSED
+129. tests/test_bytecode_cache.py::TestMemcachedBytecodeCache::test_dump_load PASSED
+130. tests/test_bytecode_cache.py::TestMemcachedBytecodeCache::test_exception PASSED
+131. tests/test_compile.py::test_filters_deterministic PASSED
+132. tests/test_compile.py::test_import_as_with_context_deterministic PASSED
+133. tests/test_compile.py::test_top_level_set_vars_unpacking_deterministic PASSED
+134. tests/test_compile.py::test_loop_set_vars_unpacking_deterministic PASSED
+135. tests/test_compile.py::test_block_set_vars_unpacking_deterministic PASSED
+136. tests/test_compile.py::test_undefined_import_curly_name PASSED
+137. tests/test_core_tags.py::TestForLoop::test_simple PASSED
+138. tests/test_core_tags.py::TestForLoop::test_else PASSED
+139. tests/test_core_tags.py::TestForLoop::test_else_scoping_item PASSED
+140. tests/test_core_tags.py::TestForLoop::test_empty_blocks PASSED
+141. tests/test_core_tags.py::TestForLoop::test_context_vars PASSED
+142. tests/test_core_tags.py::TestForLoop::test_cycling PASSED
+143. tests/test_core_tags.py::TestForLoop::test_lookaround PASSED
+144. tests/test_core_tags.py::TestForLoop::test_changed PASSED
+145. tests/test_core_tags.py::TestForLoop::test_scope PASSED
+146. tests/test_core_tags.py::TestForLoop::test_varlen PASSED
+147. tests/test_core_tags.py::TestForLoop::test_noniter PASSED
+148. tests/test_core_tags.py::TestForLoop::test_recursive PASSED
+149. tests/test_core_tags.py::TestForLoop::test_recursive_lookaround PASSED
+150. tests/test_core_tags.py::TestForLoop::test_recursive_depth0 PASSED
+151. tests/test_core_tags.py::TestForLoop::test_recursive_depth PASSED
+152. tests/test_core_tags.py::TestForLoop::test_looploop PASSED
+153. tests/test_core_tags.py::TestForLoop::test_reversed_bug PASSED
+154. tests/test_core_tags.py::TestForLoop::test_loop_errors PASSED
+155. tests/test_core_tags.py::TestForLoop::test_loop_filter PASSED
+156. tests/test_core_tags.py::TestForLoop::test_loop_unassignable PASSED
+157. tests/test_core_tags.py::TestForLoop::test_scoped_special_var PASSED
+158. tests/test_core_tags.py::TestForLoop::test_scoped_loop_var PASSED
+159. tests/test_core_tags.py::TestForLoop::test_recursive_empty_loop_iter PASSED
+160. tests/test_core_tags.py::TestForLoop::test_call_in_loop PASSED
+161. tests/test_core_tags.py::TestForLoop::test_scoping_bug PASSED
+162. tests/test_core_tags.py::TestForLoop::test_unpacking PASSED
+163. tests/test_core_tags.py::TestForLoop::test_intended_scoping_with_set PASSED
+164. tests/test_core_tags.py::TestIfCondition::test_simple PASSED
+165. tests/test_core_tags.py::TestIfCondition::test_elif PASSED
+166. tests/test_core_tags.py::TestIfCondition::test_elif_deep PASSED
+167. tests/test_core_tags.py::TestIfCondition::test_else PASSED
+168. tests/test_core_tags.py::TestIfCondition::test_empty PASSED
+169. tests/test_core_tags.py::TestIfCondition::test_complete PASSED
+170. tests/test_core_tags.py::TestIfCondition::test_no_scope PASSED
+171. tests/test_core_tags.py::TestMacros::test_simple PASSED
+172. tests/test_core_tags.py::TestMacros::test_scoping PASSED
+173. tests/test_core_tags.py::TestMacros::test_arguments PASSED
+174. tests/test_core_tags.py::TestMacros::test_arguments_defaults_nonsense PASSED
+175. tests/test_core_tags.py::TestMacros::test_caller_defaults_nonsense PASSED
+176. tests/test_core_tags.py::TestMacros::test_varargs PASSED
+177. tests/test_core_tags.py::TestMacros::test_simple_call PASSED
+178. tests/test_core_tags.py::TestMacros::test_complex_call PASSED
+179. tests/test_core_tags.py::TestMacros::test_caller_undefined PASSED
+180. tests/test_core_tags.py::TestMacros::test_include PASSED
+181. tests/test_core_tags.py::TestMacros::test_macro_api PASSED
+182. tests/test_core_tags.py::TestMacros::test_callself PASSED
+183. tests/test_core_tags.py::TestMacros::test_macro_defaults_self_ref PASSED
+184. tests/test_core_tags.py::TestSet::test_normal PASSED
+185. tests/test_core_tags.py::TestSet::test_block PASSED
+186. tests/test_core_tags.py::TestSet::test_block_escaping PASSED
+187. tests/test_core_tags.py::TestSet::test_set_invalid PASSED
+188. tests/test_core_tags.py::TestSet::test_namespace_redefined PASSED
+189. tests/test_core_tags.py::TestSet::test_namespace PASSED
+190. tests/test_core_tags.py::TestSet::test_namespace_block PASSED
+191. tests/test_core_tags.py::TestSet::test_init_namespace PASSED
+192. tests/test_core_tags.py::TestSet::test_namespace_loop PASSED
+193. tests/test_core_tags.py::TestSet::test_namespace_macro PASSED
+194. tests/test_core_tags.py::TestSet::test_namespace_set_tuple PASSED
+195. tests/test_core_tags.py::TestSet::test_block_escaping_filtered PASSED
+196. tests/test_core_tags.py::TestSet::test_block_filtered PASSED
+197. tests/test_core_tags.py::TestSet::test_block_filtered_set PASSED
+198. tests/test_core_tags.py::TestWith::test_with PASSED
+199. tests/test_core_tags.py::TestWith::test_with_argument_scoping PASSED
+200. tests/test_debug.py::TestDebug::test_runtime_error PASSED
+201. tests/test_debug.py::TestDebug::test_syntax_error PASSED
+202. tests/test_debug.py::TestDebug::test_regular_syntax_error PASSED
+203. tests/test_debug.py::TestDebug::test_pickleable_syntax_error PASSED
+204. tests/test_debug.py::TestDebug::test_include_syntax_error_source PASSED
+205. tests/test_debug.py::TestDebug::test_local_extraction PASSED
+206. tests/test_debug.py::TestDebug::test_get_corresponding_lineno_traceback PASSED
+207. tests/test_ext.py::TestExtensions::test_extend_late PASSED
+208. tests/test_ext.py::TestExtensions::test_loop_controls PASSED
+209. tests/test_ext.py::TestExtensions::test_do PASSED
+210. tests/test_ext.py::TestExtensions::test_extension_nodes PASSED
+211. tests/test_ext.py::TestExtensions::test_contextreference_node_passes_context PASSED
+212. tests/test_ext.py::TestExtensions::test_contextreference_node_can_pass_locals PASSED
+213. tests/test_ext.py::TestExtensions::test_identifier PASSED
+214. tests/test_ext.py::TestExtensions::test_rebinding PASSED
+215. tests/test_ext.py::TestExtensions::test_preprocessor_extension PASSED
+216. tests/test_ext.py::TestExtensions::test_streamfilter_extension PASSED
+217. tests/test_ext.py::TestExtensions::test_extension_ordering PASSED
+218. tests/test_ext.py::TestExtensions::test_debug PASSED
+219. tests/test_ext.py::TestInternationalization::test_trans PASSED
+220. tests/test_ext.py::TestInternationalization::test_trans_plural PASSED
+221. tests/test_ext.py::TestInternationalization::test_trans_plural_with_functions PASSED
+222. tests/test_ext.py::TestInternationalization::test_complex_plural PASSED
+223. tests/test_ext.py::TestInternationalization::test_trans_stringformatting PASSED
+224. tests/test_ext.py::TestInternationalization::test_trimmed PASSED
+225. tests/test_ext.py::TestInternationalization::test_trimmed_policy PASSED
+226. tests/test_ext.py::TestInternationalization::test_trimmed_policy_override PASSED
+227. tests/test_ext.py::TestInternationalization::test_trimmed_vars PASSED
+228. tests/test_ext.py::TestInternationalization::test_trimmed_varname_trimmed PASSED
+229. tests/test_ext.py::TestInternationalization::test_extract PASSED
+230. tests/test_ext.py::TestInternationalization::test_extract_trimmed PASSED
+231. tests/test_ext.py::TestInternationalization::test_extract_trimmed_option PASSED
+232. tests/test_ext.py::TestInternationalization::test_comment_extract PASSED
+233. tests/test_ext.py::TestInternationalization::test_extract_context PASSED
+234. tests/test_ext.py::TestInternationalization::test_nested_trans_error PASSED
+235. tests/test_ext.py::TestInternationalization::test_trans_block_error PASSED
+236. tests/test_ext.py::TestScope::test_basic_scope_behavior PASSED
+237. tests/test_ext.py::TestNewstyleInternationalization::test_trans PASSED
+238. tests/test_ext.py::TestNewstyleInternationalization::test_trans_plural PASSED
+239. tests/test_ext.py::TestNewstyleInternationalization::test_complex_plural PASSED
+240. tests/test_ext.py::TestNewstyleInternationalization::test_trans_stringformatting PASSED
+241. tests/test_ext.py::TestNewstyleInternationalization::test_newstyle_plural PASSED
+242. tests/test_ext.py::TestNewstyleInternationalization::test_autoescape_support PASSED
+243. tests/test_ext.py::TestNewstyleInternationalization::test_autoescape_macros PASSED
+244. tests/test_ext.py::TestNewstyleInternationalization::test_num_used_twice PASSED
+245. tests/test_ext.py::TestNewstyleInternationalization::test_num_called_num PASSED
+246. tests/test_ext.py::TestNewstyleInternationalization::test_trans_vars PASSED
+247. tests/test_ext.py::TestNewstyleInternationalization::test_novars_vars_escaping PASSED
+248. tests/test_ext.py::TestNewstyleInternationalization::test_context PASSED
+249. tests/test_ext.py::TestNewstyleInternationalization::test_context_plural PASSED
+250. tests/test_ext.py::TestNewstyleInternationalization::test_context_block PASSED
+251. tests/test_ext.py::TestNewstyleInternationalization::test_context_plural_block PASSED
+252. tests/test_ext.py::TestAutoEscape::test_scoped_setting PASSED
+253. tests/test_ext.py::TestAutoEscape::test_nonvolatile PASSED
+254. tests/test_ext.py::TestAutoEscape::test_volatile PASSED
+255. tests/test_ext.py::TestAutoEscape::test_scoping PASSED
+256. tests/test_ext.py::TestAutoEscape::test_volatile_scoping PASSED
+257. tests/test_ext.py::TestAutoEscape::test_overlay_scopes PASSED
+258. tests/test_filters.py::TestFilter::test_filter_calling PASSED
+259. tests/test_filters.py::TestFilter::test_capitalize PASSED
+260. tests/test_filters.py::TestFilter::test_center PASSED
+261. tests/test_filters.py::TestFilter::test_default PASSED
+262. tests/test_filters.py::TestFilter::test_dictsort[-[('aa', 0), ('AB', 3), ('b', 1), ('c', 2)]] PASSED
+263. tests/test_filters.py::TestFilter::test_dictsort[true-[('AB', 3), ('aa', 0), ('b', 1), ('c', 2)]] PASSED
+264. tests/test_filters.py::TestFilter::test_dictsort[by="value"-[('aa', 0), ('b', 1), ('c', 2), ('AB', 3)]] PASSED
+265. tests/test_filters.py::TestFilter::test_dictsort[reverse=true-[('c', 2), ('b', 1), ('AB', 3), ('aa', 0)]] PASSED
+266. tests/test_filters.py::TestFilter::test_batch PASSED
+267. tests/test_filters.py::TestFilter::test_slice PASSED
+268. tests/test_filters.py::TestFilter::test_escape PASSED
+269. tests/test_filters.py::TestFilter::test_trim[None-..stays..] PASSED
+270. tests/test_filters.py::TestFilter::test_trim[.-  ..stays] PASSED
+271. tests/test_filters.py::TestFilter::test_trim[ .-stays] PASSED
+272. tests/test_filters.py::TestFilter::test_striptags PASSED
+
+[Output truncated. Use view_range=[273, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 924 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 53s</sub>
+
+### ✅ `bash`
+
+**Show final repository diff**
+
+$ cd /tmp/bugbash_gen-case__jinja__keyword-preclassification__api-contract__1fed8620_gpt-5.4_t2upmm55/repo && git --no-pager diff
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+diff --git a/src/jinja2/lexer.py b/src/jinja2/lexer.py
+index f134b6b..2f291cf 100644
+--- a/src/jinja2/lexer.py
++++ b/src/jinja2/lexer.py
+@@ -644,7 +644,9 @@ class Lexer:
+             elif token == TOKEN_DATA:
+                 value = self._normalize_newlines(value_str)
+             elif token == "keyword":
+-                token = value_str
++                # The parser contract expects expression keywords like ``in``
++                # and ``is`` to arrive as name tokens with keyword values.
++                token = TOKEN_NAME
+             elif token == TOKEN_NAME:
+                 value = value_str
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 57s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776835605317-1sz04c.txt.**
+
+/tmp/copilot-tool-output-1776835605317-1sz04c.txt (lines 900-924)
+
+<details>
+<summary>25 lines</summary>
+
+```
+900. tests/test_utils.py::TestLRUCache::test_repr PASSED
+901. tests/test_utils.py::TestLRUCache::test_items PASSED
+902. tests/test_utils.py::TestLRUCache::test_setdefault PASSED
+903. tests/test_utils.py::TestHelpers::test_object_type_repr PASSED
+904. tests/test_utils.py::TestHelpers::test_autoescape_select PASSED
+905. tests/test_utils.py::TestEscapeUrlizeTarget::test_escape_urlize_target PASSED
+906. tests/test_utils.py::TestEscapeUrlizeTarget::test_urlize_mail_mastodon PASSED
+907. tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_markup PASSED
+908. tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_html PASSED
+909. tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n PASSED
+910. tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_min PASSED
+911. tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_max PASSED
+912. tests/test_utils.py::test_missing PASSED
+913. tests/test_utils.py::test_consume PASSED
+914. tests/test_utils.py::test_pickle_missing[0] PASSED
+915. tests/test_utils.py::test_pickle_missing[1] PASSED
+916. tests/test_utils.py::test_pickle_missing[2] PASSED
+917. tests/test_utils.py::test_pickle_missing[3] PASSED
+918. tests/test_utils.py::test_pickle_missing[4] PASSED
+919. tests/test_utils.py::test_pickle_missing[5] PASSED
+920. tests/test_utils.py::test_copy_missing PASSED
+921. 
+922. ============================= 911 passed in 2.28s ==============================
+923. ___BEGIN___COMMAND_DONE_MARKER___0
+924.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 2s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/jinja2/lexer.py` by restoring the lexer/parser token contract: preclassified expression keywords (`in`, `and`, `or`, `not`, `is`) now still arrive at the parser as `name` tokens with their keyword value, instead of changing the token type to the raw keyword string. That was why `for ... in ...`, boolean operators, and `is` tests all started failing with contradictory syntax errors.
+
+The final patch is a one-file change, and the repo test suite now passes (`911 passed`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

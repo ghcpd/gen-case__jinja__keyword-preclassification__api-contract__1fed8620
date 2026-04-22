@@ -644,7 +644,9 @@ class Lexer:
             elif token == TOKEN_DATA:
                 value = self._normalize_newlines(value_str)
             elif token == "keyword":
-                token = value_str
+                # The parser contract expects expression keywords like ``in``
+                # and ``is`` to arrive as name tokens with keyword values.
+                token = TOKEN_NAME
             elif token == TOKEN_NAME:
                 value = value_str
 
